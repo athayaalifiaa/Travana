@@ -26,14 +26,6 @@ $featured = $pdo->query(
      LIMIT 3"
 )->fetchAll();
 
-$equipment = $pdo->query(
-    "SELECT id, name, price_per_day, total_stock, image
-     FROM equipment
-     WHERE status = 'active' AND `condition` = 'good'
-     ORDER BY id
-     LIMIT 4"
-)->fetchAll();
-
 $articles = $pdo->query(
     "SELECT title, slug, content, image FROM articles ORDER BY created_at DESC, id DESC LIMIT 3"
 )->fetchAll();
@@ -124,33 +116,6 @@ include __DIR__ . '/../includes/header.php';
             </div>
             <?php endforeach; ?>
         </div>
-    </div>
-</section>
-
-<!-- 5. Camping Equipment -->
-<section class="container section">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-        <h2 class="mb-0">Sewa Alat Camping</h2>
-        <a href="<?= url('public/equipment.php') ?>">Lihat semua &rarr;</a>
-    </div>
-    <div class="row g-4">
-        <?php foreach ($equipment as $item): ?>
-        <div class="col-lg-3 col-sm-6">
-            <div class="card h-100 overflow-hidden">
-                <?php if ($item['image'] && is_file(__DIR__ . '/../assets/images/' . basename($item['image']))): ?>
-                    <img class="card-photo" src="<?= imageUrl($item['image']) ?>" alt="<?= e($item['name']) ?>">
-                <?php else: ?>
-                    <div class="card-photo photo-empty">&#9978;</div>
-                <?php endif; ?>
-                <div class="card-body d-flex flex-column">
-                    <h5><?= e($item['name']) ?></h5>
-                    <p class="small">Stok total: <?= (int) $item['total_stock'] ?> unit</p>
-                    <p class="fw-semibold mt-auto"><?= rupiah($item['price_per_day']) ?> / hari</p>
-                    <a class="btn btn-travana" href="<?= url('public/equipment-detail.php?id=' . (int) $item['id']) ?>">Detail</a>
-                </div>
-            </div>
-        </div>
-        <?php endforeach; ?>
     </div>
 </section>
 

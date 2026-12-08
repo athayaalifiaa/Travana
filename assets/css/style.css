@@ -119,3 +119,36 @@ a { color: var(--sage); }
     display: flex; align-items: center; justify-content: center;
     background: var(--sand); color: var(--forest); font-size: 2.5rem; font-weight: 600;
 }
+
+.account-nav { --bs-list-group-active-bg: var(--forest); --bs-list-group-active-border-color: var(--forest); }
+
+/* About */
+.hero-about { padding: 8rem 0; }
+.about-photo { width: 100%; height: 320px; object-fit: cover; border-radius: 1rem; }
+.value-card { border-top: 4px solid var(--sage); }
+
+/* Contact */
+.contact-form { max-width: 760px; }
+.map-placeholder {
+    height: 280px; display: flex; align-items: center; justify-content: center;
+    border: 2px dashed var(--sage); border-radius: 1rem; background: #fff;
+}
+
+/* FAQ */
+.faq-search { max-width: 560px; }
+.faq-wrap { max-width: 860px; }
+.accordion {
+    --bs-accordion-active-bg: var(--sand);
+    --bs-accordion-active-color: var(--forest);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(82, 107, 86, .35);
+}
+.accordion-header { font-family: 'Poppins', sans-serif; }
+
+/* Admin Portal */
+.admin-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; background: var(--forest); }
+.admin-login .auth-card { width: 100%; }
+.admin-login .brand { color: var(--forest); }
+
+/* Admin dashboard */
+.avatar.avatar-sm { width: 40px; height: 40px; font-size: 1.1rem; }
+.bar-sage { background: var(--sage); }

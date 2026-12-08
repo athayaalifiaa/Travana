@@ -118,6 +118,10 @@ include __DIR__ . '/../includes/header.php';
                 <span class="avatar avatar-sm" aria-hidden="true"><?= e(strtoupper(substr($_SESSION['name'], 0, 1))) ?></span>
                 <span><?= e($_SESSION['name']) ?></span>
             </a>
+            <form method="post" action="<?= url('actions/admin-logout.php') ?>" class="m-0">
+                <?= csrfField() ?>
+                <button class="btn btn-sand" type="submit">Logout</button>
+            </form>
         </div>
     </div>
 </header>

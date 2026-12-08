@@ -36,6 +36,10 @@ statCards([
     <a class="btn btn-travana" href="equipment.php">Kelola Alat</a>
     <a class="btn btn-travana" href="rooms.php">Kelola Kamar</a>
     <a class="btn btn-travana" href="articles.php">Kelola Artikel</a>
+    <form method="post" action="<?= url('actions/admin-logout.php') ?>" class="ms-auto m-0">
+        <?= csrfField() ?>
+        <button class="btn btn-sand" type="submit">Logout</button>
+    </form>
 </div>
 <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
     <span class="small">Unduh spreadsheet:</span>

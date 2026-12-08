@@ -6,16 +6,17 @@ $menu = [
     'articles'     => ['Artikel',   'public/articles.php'],
     'about'        => ['Tentang Kami', 'public/about.php'],
     'contact'      => ['Kontak',       'public/contact.php'],
+    'faq'          => ['FAQ',          'public/faq.php'],
 ];
 ?>
-<nav class="navbar navbar-expand-lg navbar-dark navbar-travana sticky-top">
+<nav class="navbar navbar-expand-xl navbar-dark navbar-travana sticky-top">
     <div class="container">
         <a class="navbar-brand brand" href="<?= url('public/index.php') ?>">travana.</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Buka menu">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+            <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-2">
                 <?php foreach ($menu as $key => [$label, $path]): ?>
                 <li class="nav-item">
                     <a class="nav-link <?= $activePage === $key ? 'active' : '' ?>" href="<?= url($path) ?>"><?= $label ?></a>

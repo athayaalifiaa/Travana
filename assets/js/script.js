@@ -173,3 +173,39 @@ document.querySelectorAll('[data-show-password]').forEach((box) => {
         form.password_confirm.setCustomValidity(confirmValue && !same ? 'Password belum sama.' : '');
     });
 })();
+
+// FAQ: pencarian dan filter kategori
+(function () {
+    const search = document.getElementById('faqSearch');
+    if (!search) return;
+
+    const items = document.querySelectorAll('.faq-item');
+    const buttons = document.querySelectorAll('.faq-filter');
+    let category = '';
+
+    function apply() {
+        const keyword = search.value.trim().toLowerCase();
+        let shown = 0;
+        items.forEach((item) => {
+            const match = (!category || item.dataset.category === category)
+                && item.textContent.toLowerCase().includes(keyword);
+            item.hidden = !match;
+            if (match) shown++;
+        });
+        document.getElementById('faqEmpty').hidden = shown > 0;
+    }
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            category = button.dataset.category;
+            buttons.forEach((other) => {
+                const active = other === button;
+                other.classList.toggle('btn-travana', active);
+                other.classList.toggle('btn-outline-travana', !active);
+                other.setAttribute('aria-pressed', active);
+            });
+            apply();
+        });
+    });
+    search.addEventListener('input', apply);
+})();

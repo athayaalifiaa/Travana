@@ -133,3 +133,13 @@ a { color: var(--sage); }
     height: 280px; display: flex; align-items: center; justify-content: center;
     border: 2px dashed var(--sage); border-radius: 1rem; background: #fff;
 }
+
+/* FAQ */
+.faq-search { max-width: 560px; }
+.faq-wrap { max-width: 860px; }
+.accordion {
+    --bs-accordion-active-bg: var(--sand);
+    --bs-accordion-active-color: var(--forest);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(82, 107, 86, .35);
+}
+.accordion-header { font-family: 'Poppins', sans-serif; }

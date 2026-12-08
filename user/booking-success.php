@@ -17,6 +17,11 @@ $booking = $stmt->fetch();
 if (!$booking) {
     redirect('user/booking.php');
 }
+// Sewa alat langsung ke detail booking (kartu pengambilan, QR, checklist)
+if ($booking['booking_type'] === 'equipment') {
+    flash('success', 'Pembayaran berhasil. Tunjukkan kode booking saat mengambil alat.');
+    redirect('user/booking-detail.php?code=' . urlencode($booking['booking_code']));
+}
 
 $stmt = $pdo->prepare(
     "SELECT d.name AS destination, d.location, rt.name AS room, r.room_number

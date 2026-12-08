@@ -29,14 +29,23 @@ if (!$booking['expires_at']) {
         ->execute([$booking['expires_at'], $booking['payment_id']]);
 }
 
-$stmt = $pdo->prepare(
-    "SELECT d.name AS destination, rt.name AS room, bd.price, bd.subtotal
-     FROM booking_details bd
-     JOIN rooms r ON r.id = bd.item_id
-     JOIN room_types rt ON rt.id = r.room_type_id
-     JOIN destinations d ON d.id = rt.destination_id
-     WHERE bd.booking_id = ? AND bd.item_type = 'room'"
-);
+$glamping = $booking['booking_type'] === 'glamping';
+if ($glamping) {
+    $stmt = $pdo->prepare(
+        "SELECT d.name AS destination, rt.name AS room, bd.price, bd.subtotal, bd.quantity
+         FROM booking_details bd
+         JOIN rooms r ON r.id = bd.item_id
+         JOIN room_types rt ON rt.id = r.room_type_id
+         JOIN destinations d ON d.id = rt.destination_id
+         WHERE bd.booking_id = ? AND bd.item_type = 'room'"
+    );
+} else {
+    $stmt = $pdo->prepare(
+        "SELECT 'Sewa Alat Camping' AS destination, e.name AS room, bd.price, bd.subtotal, bd.quantity
+         FROM booking_details bd JOIN equipment e ON e.id = bd.item_id
+         WHERE bd.booking_id = ? AND bd.item_type = 'equipment'"
+    );
+}
 $stmt->execute([$booking['id']]);
 $items = $stmt->fetchAll();
 
@@ -80,12 +89,13 @@ include __DIR__ . '/../includes/header.php';
                 <section class="card p-4 mb-3">
                     <h5>Ringkasan Pesanan</h5>
                     <p class="mb-1"><strong><?= e($items[0]['destination'] ?? '-') ?></strong> &middot; <?= e($items[0]['room'] ?? '') ?></p>
-                    <p class="mb-1">Check-in: <?= tanggal($booking['start_date']) ?></p>
-                    <p class="mb-1">Check-out: <?= tanggal($booking['end_date']) ?></p>
-                    <p class="mb-1">Jumlah tamu: <?= (int) $booking['guests'] ?> orang</p>
+                    <p class="mb-1"><?= $glamping ? 'Check-in' : 'Mulai sewa' ?>: <?= tanggal($booking['start_date']) ?></p>
+                    <p class="mb-1"><?= $glamping ? 'Check-out' : 'Selesai sewa' ?>: <?= tanggal($booking['end_date']) ?></p>
+                    <?php if ($glamping): ?><p class="mb-1">Jumlah tamu: <?= (int) $booking['guests'] ?> orang</p><?php endif; ?>
                     <p class="mb-0">Total pembayaran: <strong data-total><?= rupiah($booking['total_price']) ?></strong></p>
                 </section>
 
+                <?php if ($glamping): ?>
                 <section class="card p-4 mb-3">
                     <h5>Asuransi Pembatalan</h5>
                     <select class="form-select mb-2" name="insurance" aria-label="Asuransi">
@@ -98,6 +108,7 @@ include __DIR__ . '/../includes/header.php';
                     </select>
                     <p class="small mb-0">Dengan asuransi: batal lebih dari 3 hari sebelum menginap mendapat refund penuh, 3 hari atau kurang mendapat refund 50%.</p>
                 </section>
+                <?php endif; ?>
 
                 <!-- 4. Metode pembayaran -->
                 <section class="card p-4">
@@ -126,10 +137,16 @@ include __DIR__ . '/../includes/header.php';
                 <section class="card p-4">
                     <h5>Rincian Pembayaran</h5>
                     <div class="d-flex justify-content-between">
+                        <?php if ($glamping): ?>
                         <span><?= rupiah($items[0]['price'] ?? 0) ?> &times; <?= $night ?> malam &times; <?= count($items) ?> kamar</span>
+                        <?php else: ?>
+                        <span><?= rupiah($items[0]['price'] ?? 0) ?> &times; <?= $night ?> hari &times; <?= (int) ($items[0]['quantity'] ?? 1) ?> unit</span>
+                        <?php endif; ?>
                         <span><?= rupiah($roomTotal) ?></span>
                     </div>
+                    <?php if ($glamping): ?>
                     <div class="d-flex justify-content-between"><span>Biaya asuransi</span><span id="insuranceFee"><?= rupiah($booking['insurance_fee']) ?></span></div>
+                    <?php endif; ?>
                     <hr>
                     <div class="d-flex justify-content-between h5 mb-3"><span>Total</span><span data-total><?= rupiah($booking['total_price']) ?></span></div>
                     <!-- 6. Tombol bayar -->

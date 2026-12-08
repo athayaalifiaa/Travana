@@ -4,6 +4,7 @@ $menu = [
     'destinations' => ['Destinasi', 'public/destinations.php'],
     'equipment'    => ['Sewa Alat', 'public/equipment.php'],
     'articles'     => ['Artikel',   'public/articles.php'],
+    'check'        => ['Cek Booking', 'public/check-booking.php'],
 ];
 ?>
 <nav class="navbar navbar-expand-lg navbar-dark navbar-travana sticky-top">

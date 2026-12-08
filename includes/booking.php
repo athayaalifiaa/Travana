@@ -69,3 +69,46 @@ function refundAmount(array $booking, bool $paid, string $requestDate): float
     $days = (int) (new DateTime($requestDate))->diff(new DateTime($booking['start_date']))->format('%r%a');
     return (float) $booking['total_price'] * ($days > 3 ? 1 : 0.5);
 }
+
+// Validasi periode sewa alat. Mengembalikan pesan kesalahan, atau '' jika valid
+function validateRental(string $start, string $end, int $qty): string
+{
+    if (!validDate($start) || !validDate($end)) {
+        return 'Tanggal sewa belum diisi dengan benar.';
+    }
+    if ($start < date('Y-m-d')) {
+        return 'Tanggal mulai tidak boleh tanggal yang sudah lewat.';
+    }
+    if ($end <= $start) {
+        return 'Tanggal selesai harus setelah tanggal mulai.';
+    }
+    if (nights($start, $end) > MAX_NIGHTS) {
+        return 'Lama sewa maksimal ' . MAX_NIGHTS . ' hari.';
+    }
+    if ($qty < 1) {
+        return 'Jumlah unit minimal 1.';
+    }
+    return '';
+}
+
+// SQL sisa stok alat pada rentang tanggal: stok total dikurangi unit pada booking
+// pending/confirmed yang tanggalnya bertabrakan. Parameter: (end, start).
+const EQUIPMENT_AVAILABLE_SQL =
+    "GREATEST(0, e.total_stock - COALESCE((
+        SELECT SUM(bd.quantity) FROM booking_details bd
+        JOIN bookings b ON b.id = bd.booking_id
+        WHERE bd.item_type = 'equipment' AND bd.item_id = e.id
+          AND b.status IN ('pending', 'confirmed')
+          AND b.start_date < ? AND b.end_date > ?
+    ), 0))";
+
+function availableStock(PDO $pdo, int $equipmentId, string $start, string $end): int
+{
+    expireBookings($pdo);
+    $stmt = $pdo->prepare(
+        'SELECT ' . EQUIPMENT_AVAILABLE_SQL . " FROM equipment e
+         WHERE e.id = ? AND e.status = 'active' AND e.`condition` = 'good'"
+    );
+    $stmt->execute([$end, $start, $equipmentId]);
+    return (int) $stmt->fetchColumn();
+}

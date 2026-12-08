@@ -30,7 +30,7 @@ function isLoggedIn(): bool
 function dashboardUrl(): string
 {
     $role = $_SESSION['role'] ?? 'user';
-    return url($role === 'staff' ? 'staff/transactions.php' : $role . '/dashboard.php');
+    return url($role . '/dashboard.php');
 }
 
 // Contoh: requireRole('staff', 'admin');

@@ -6,14 +6,46 @@ function rupiah($amount): string
     return 'Rp' . number_format((float) $amount, 0, ',', '.');
 }
 
-// Pakai foto di assets/images jika ada, kalau belum ada pakai hero.jpg
+// Pakai foto di assets/images atau assets/uploads jika ada, kalau belum ada pakai hero.jpg
 function imageUrl(?string $file): string
 {
     $file = basename((string) $file);
-    if ($file === '' || !is_file(__DIR__ . '/../assets/images/' . $file)) {
-        $file = 'hero.jpg';
+    foreach (['images', 'uploads'] as $folder) {
+        if ($file !== '' && is_file(__DIR__ . '/../assets/' . $folder . '/' . $file)) {
+            return url('assets/' . $folder . '/' . rawurlencode($file));
+        }
     }
-    return url('assets/images/' . rawurlencode($file));
+    return url('assets/images/hero.jpg');
+}
+
+// Simpan foto unggahan ke assets/uploads. Mengembalikan nama file, '' jika tidak ada
+// file, atau melempar RuntimeException jika file tidak valid.
+function uploadImage(string $field): string
+{
+    if (empty($_FILES[$field]) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE) {
+        return '';
+    }
+    $file = $_FILES[$field];
+    if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] > 2 * 1024 * 1024) {
+        throw new RuntimeException('Foto gagal diunggah atau lebih dari 2 MB.');
+    }
+    $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    $mime  = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    if (!isset($types[$mime])) {
+        throw new RuntimeException('Format foto harus JPG, PNG, atau WEBP.');
+    }
+    $name = bin2hex(random_bytes(8)) . '.' . $types[$mime];
+    if (!move_uploaded_file($file['tmp_name'], __DIR__ . '/../assets/uploads/' . $name)) {
+        throw new RuntimeException('Foto gagal disimpan.');
+    }
+    return $name;
+}
+
+// Slug untuk URL artikel
+function slugify(string $text): string
+{
+    $slug = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($text)), '-');
+    return $slug !== '' ? $slug : 'artikel';
 }
 
 function excerpt(?string $text, int $length = 100): string

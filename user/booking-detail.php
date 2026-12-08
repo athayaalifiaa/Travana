@@ -43,6 +43,11 @@ $glamping  = $booking['booking_type'] === 'glamping';
 $default   = $glamping ? 'Kunci tenda, Kasur, Selimut, Lampu' : 'Jumlah unit sesuai, Kondisi alat baik, Kelengkapan alat';
 $checklist = array_filter(array_map('trim', explode(',', $stmt->fetchColumn() ?: $default)));
 
+// Barang dikembalikan rusak/hilang: pengguna wajib mengganti
+$stmt = $pdo->prepare("SELECT item_condition, notes, compensation FROM handovers WHERE booking_id = ? AND item_condition <> 'good' ORDER BY id DESC LIMIT 1");
+$stmt->execute([$booking['id']]);
+$damage = $stmt->fetch();
+
 $today = date('Y-m-d');
 $view  = $booking['status'] === 'confirmed' && $booking['end_date'] < $today ? 'completed' : $booking['status'];
 $labels = [
@@ -77,6 +82,13 @@ include __DIR__ . '/../includes/header.php';
         <span class="badge bg-<?= $labels[$view][1] ?>"><?= $labels[$view][0] ?></span>
     </div>
 </section>
+<?php if ($damage): ?>
+<div class="alert alert-danger">
+    Staff mencatat barang <strong><?= $damage['item_condition'] === 'lost' ? 'hilang' : 'rusak' ?></strong>.
+    Kamu wajib melakukan penggantian sebesar <strong><?= rupiah($damage['compensation']) ?></strong>.
+    <?php if ($damage['notes']): ?><br><span class="small">Catatan: <?= e($damage['notes']) ?></span><?php endif; ?>
+</div>
+<?php endif; ?>
 
 <div class="row g-3">
     <div class="col-lg-8">
@@ -159,7 +171,7 @@ include __DIR__ . '/../includes/header.php';
         <?php endif; ?>
 
         <div class="d-grid gap-2 no-print">
-            <?php if ($view === 'pending' && $glamping): ?>
+            <?php if ($view === 'pending'): ?>
                 <a class="btn btn-travana" href="<?= url('user/payment.php?code=' . $code) ?>">Bayar Sekarang</a>
             <?php endif; ?>
             <button class="btn btn-sand" type="button" onclick="window.print()">Cetak</button>

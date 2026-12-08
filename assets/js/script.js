@@ -79,9 +79,11 @@ document.querySelectorAll('[data-show-password]').forEach((box) => {
     }
 
     function update() {
-        const fee = Number(form.insurance.selectedOptions[0].dataset.price);
+        // Sewa alat tidak punya pilihan asuransi
+        const fee = form.insurance ? Number(form.insurance.selectedOptions[0].dataset.price) : 0;
         const total = Number(form.dataset.room) + fee;
-        document.getElementById('insuranceFee').textContent = rupiah(fee);
+        const feeBox = document.getElementById('insuranceFee');
+        if (feeBox) feeBox.textContent = rupiah(fee);
         document.querySelectorAll('[data-total]').forEach((el) => { el.textContent = rupiah(total); });
         document.querySelectorAll('[data-method]').forEach((el) => { el.hidden = el.dataset.method !== form.method_pay.value; });
     }

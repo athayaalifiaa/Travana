@@ -5,6 +5,7 @@ $menu = [
     'equipment'    => ['Sewa Alat', 'public/equipment.php'],
     'articles'     => ['Artikel',   'public/articles.php'],
     'about'        => ['Tentang Kami', 'public/about.php'],
+    'contact'      => ['Kontak',       'public/contact.php'],
 ];
 ?>
 <nav class="navbar navbar-expand-lg navbar-dark navbar-travana sticky-top">

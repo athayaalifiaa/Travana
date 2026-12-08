@@ -17,7 +17,8 @@
             </div>
             <div class="col-md-4" id="kontak">
                 <h6>Kontak</h6>
-                <p class="mb-0">halo@travana.test<br>0812-0000-0000</p>
+                <p class="mb-2">halo@travana.test<br>0812-0000-0000</p>
+                <a class="link-light" href="<?= url('public/contact.php') ?>">Hubungi Kami</a>
             </div>
         </div>
         <hr>

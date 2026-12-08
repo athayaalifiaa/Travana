@@ -203,3 +203,15 @@ function logPayment(PDO $pdo, int $paymentId, string $action, ?string $note, ?in
     $pdo->prepare('INSERT INTO payment_logs (payment_id, action, note, actor_id) VALUES (?, ?, ?, ?)')
         ->execute([$paymentId, $action, $note, $actorId]);
 }
+
+// ===== Ekspor spreadsheet =====
+// Tombol unduh .xlsx. $script = 'staff/export.php' atau 'admin/export.php'; $filters ikut diteruskan ke laporan
+function exportLink(string $script, string $report, array $filters = []): string
+{
+    $params = array_filter(
+        array_merge(['report' => $report], $filters),
+        fn($v) => $v !== '' && $v !== null && $v !== 'all'
+    );
+    return '<a class="btn btn-sm btn-outline-travana text-nowrap" href="' . e(url($script . '?' . http_build_query($params)))
+         . '">&#128196; Export Excel</a>';
+}

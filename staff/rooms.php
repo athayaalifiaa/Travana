@@ -52,6 +52,7 @@ include __DIR__ . '/../includes/header.php';
     </div>
 </form>
 
+<div class="d-flex justify-content-end mb-3"><?= exportLink('staff/export.php', 'rooms') ?></div>
 <?php foreach ($types as $t): ?>
 <div class="card p-3 mb-3">
     <div class="d-flex justify-content-between flex-wrap gap-2">
@@ -73,6 +74,12 @@ include __DIR__ . '/../includes/header.php';
                     <option <?= $u['status'] === $s ? 'selected' : '' ?>><?= $s ?></option>
                 <?php endforeach; ?>
             </select>
+        </form>
+        <form class="d-inline me-3" method="post" action="<?= url('actions/room-process.php') ?>">
+            <?= csrfField() ?>
+            <input type="hidden" name="do" value="delete_unit">
+            <input type="hidden" name="id" value="<?= (int) $u['id'] ?>">
+            <button class="btn btn-link text-danger p-0 small" type="submit" data-confirm="Hapus unit <?= e($u['room_number']) ?>?" aria-label="Hapus unit <?= e($u['room_number']) ?>">&times;</button>
         </form>
         <?php endforeach; ?>
     </div>

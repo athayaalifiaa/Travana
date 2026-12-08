@@ -51,6 +51,24 @@ try {
         logAction($pdo, 'room_create', "Unit $number ditambahkan ke jenis kamar ID $typeId");
         flash('success', 'Unit kamar ditambahkan.');
 
+    } elseif ($do === 'delete_unit') {
+        // Unit yang pernah dipesan tidak boleh dihapus; ubah statusnya jadi inactive
+        $id = (int) post('id');
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM booking_details WHERE item_type = 'room' AND item_id = ?");
+        $stmt->execute([$id]);
+        if ($stmt->fetchColumn()) {
+            throw new RuntimeException('Unit ini sudah pernah dipesan, jadi tidak bisa dihapus. Ubah statusnya jadi inactive.');
+        }
+        $stmt = $pdo->prepare('SELECT room_number FROM rooms WHERE id = ?');
+        $stmt->execute([$id]);
+        $number = $stmt->fetchColumn();
+        if ($number === false) {
+            throw new RuntimeException('Unit tidak ditemukan.');
+        }
+        $pdo->prepare('DELETE FROM rooms WHERE id = ?')->execute([$id]);
+        logAction($pdo, 'room_delete', "Unit $number (ID $id) dihapus");
+        flash('success', 'Unit kamar dihapus.');
+
     } elseif ($do === 'unit_status') {
         $id     = (int) post('id');
         $status = post('status');

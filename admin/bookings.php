@@ -77,8 +77,13 @@ include __DIR__ . '/../includes/header.php';
         <li class="breadcrumb-item active" aria-current="page">Bookings</li>
     </ol>
 </nav>
-<h1 class="h3 mb-1">Manage Bookings</h1>
-<p class="mb-4">Kelola reservasi pelanggan.</p>
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+        <h1 class="h3 mb-1">Manage Bookings</h1>
+        <p class="mb-4">Kelola reservasi pelanggan. Penyewaan alat ada di menu Transaksi.</p>
+    </div>
+    <?= exportLink('admin/export.php', 'bookings', ['type' => 'glamping', 'q' => $search, 'date' => $date, 'status' => $filter]) ?>
+</div>
 
 <!-- B. Booking statistics -->
 <?php statCards([

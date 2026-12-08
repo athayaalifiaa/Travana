@@ -25,6 +25,46 @@ try {
         logAction($pdo, 'equipment_toggle', "Status alat ID $id diubah");
         flash('success', 'Status alat diperbarui.');
 
+    } elseif ($do === 'delete') {
+        // Alat yang pernah masuk booking tidak boleh dihapus (riwayat transaksi harus utuh), cukup dinonaktifkan
+        $id = (int) post('id');
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM booking_details WHERE item_type = 'equipment' AND item_id = ?");
+        $stmt->execute([$id]);
+        if ($stmt->fetchColumn()) {
+            throw new RuntimeException('Alat ini sudah pernah disewa, jadi tidak bisa dihapus. Nonaktifkan saja.');
+        }
+        $stmt = $pdo->prepare('SELECT name, image FROM equipment WHERE id = ?');
+        $stmt->execute([$id]);
+        $item = $stmt->fetch();
+        if (!$item) {
+            throw new RuntimeException('Alat tidak ditemukan.');
+        }
+        $pdo->prepare('DELETE FROM equipment WHERE id = ?')->execute([$id]);
+        // Hanya foto unggahan yang ikut dihapus; foto bawaan di assets/images dibiarkan
+        $photo = __DIR__ . '/../assets/uploads/' . basename((string) $item['image']);
+        if ($item['image'] && is_file($photo)) {
+            unlink($photo);
+        }
+        logAction($pdo, 'equipment_delete', "Alat {$item['name']} (ID $id) dihapus");
+        flash('success', 'Alat dihapus.');
+
+    } elseif ($do === 'category_delete') {
+        $id = (int) post('id');
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM equipment WHERE category_id = ?');
+        $stmt->execute([$id]);
+        if ($stmt->fetchColumn()) {
+            throw new RuntimeException('Kategori masih dipakai oleh alat, jadi tidak bisa dihapus.');
+        }
+        $stmt = $pdo->prepare('SELECT name FROM categories WHERE id = ?');
+        $stmt->execute([$id]);
+        $name = $stmt->fetchColumn();
+        if ($name === false) {
+            throw new RuntimeException('Kategori tidak ditemukan.');
+        }
+        $pdo->prepare('DELETE FROM categories WHERE id = ?')->execute([$id]);
+        logAction($pdo, 'category_delete', "Kategori $name dihapus");
+        flash('success', 'Kategori dihapus.');
+
     } elseif ($do === 'save') {
         $id        = (int) post('id');
         $name      = post('name');

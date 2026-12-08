@@ -4,13 +4,20 @@ require_once __DIR__ . '/../includes/helpers.php';
 requireRole('staff', 'admin');
 
 // Booking yang sudah dibayar (confirmed) atau selesai, beserta catatan serah terima terakhir
-$bookings = $pdo->query(
-    "SELECT b.id, b.booking_code, b.booking_type, b.start_date, b.end_date, b.status, u.name,
+$search = query('q');
+$like   = '%' . addcslashes($search, '%_\\') . '%';
+$stmt = $pdo->prepare(
+    "SELECT b.id, b.booking_code, b.booking_type, b.start_date, b.end_date, b.status,
+            COALESCE(NULLIF(b.guest_name, ''), u.name) AS name,
             (SELECT COUNT(*) FROM handovers h WHERE h.booking_id = b.id AND h.handover_type = 'check_out') AS taken,
             (SELECT COUNT(*) FROM handovers h WHERE h.booking_id = b.id AND h.handover_type = 'return') AS returned
      FROM bookings b JOIN users u ON u.id = b.user_id
-     WHERE b.status IN ('confirmed', 'completed') ORDER BY b.start_date DESC, b.id DESC"
-)->fetchAll();
+     WHERE b.status IN ('confirmed', 'completed')
+       AND (? = '' OR b.booking_code LIKE ? OR u.name LIKE ? OR b.guest_name LIKE ?)
+     ORDER BY b.start_date DESC, b.id DESC"
+);
+$stmt->execute([$search, $like, $like, $like]);
+$bookings = $stmt->fetchAll();
 
 $history = $pdo->query(
     "SELECT h.*, b.booking_code, s.name AS staff_name FROM handovers h
@@ -22,6 +29,13 @@ $pageTitle = 'Serah Terima'; $activePage = 'handovers'; $layout = 'dashboard';
 include __DIR__ . '/../includes/header.php';
 ?>
 <p>Catat pengambilan dan pengembalian. Jika perlengkapan kamar rusak/hilang, isi nilai ganti rugi yang harus dibayar penyewa.</p>
+<form class="d-flex flex-wrap gap-2 mb-3" method="get">
+    <input class="form-control w-auto flex-grow-1" type="search" name="q" value="<?= e($search) ?>" maxlength="100"
+           placeholder="Cari kode booking atau nama penyewa" aria-label="Cari booking">
+    <button class="btn btn-travana" type="submit">Cari</button>
+    <?php if ($search !== ''): ?><a class="btn btn-sand" href="handovers.php">Reset</a><?php endif; ?>
+    <?= exportLink('staff/export.php', 'handovers') ?>
+</form>
 <?php foreach ($bookings as $b): ?>
 <div class="card p-3 mb-3">
     <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
@@ -53,7 +67,7 @@ include __DIR__ . '/../includes/header.php';
     <?php endif; ?>
 </div>
 <?php endforeach; ?>
-<?php if (!$bookings): ?><div class="alert alert-light">Belum ada booking yang dikonfirmasi.</div><?php endif; ?>
+<?php if (!$bookings): ?><div class="alert alert-light"><?= $search !== '' ? 'Tidak ada booking yang cocok.' : 'Belum ada booking yang dikonfirmasi.' ?></div><?php endif; ?>
 
 <h4 class="mt-4">Catatan terakhir</h4>
 <div class="card"><div class="table-responsive"><table class="table mb-0">

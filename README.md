@@ -23,6 +23,9 @@ Aplikasi web full-stack untuk **booking glamping** dan **penyewaan perlengkapan 
    1. `travana_db.sql`
    2. `update_booking.sql`, `update_detail.sql`, `update_payment.sql`, `update_profile.sql`
    3. `update_handover.sql`, `update_articles.sql`, `update_payment_verification.sql`, `update_booking_management.sql`
+   4. `update_edit_profile.sql`, `update_contact.sql`, `update_destinations.sql`
+
+   (`update_hapus_sewa_alat.sql` **tidak** diimpor: skrip itu menghapus data booking sewa alat.)
 4. Buka `http://localhost/travana/public/index.php`.
 5. Koneksi database ada di `config/database.php` (default XAMPP: user `root`, tanpa password).
 
@@ -49,19 +52,29 @@ Password disimpan dalam bentuk hash (`password_hash`) lewat seed database.
 
 **Staff**
 - Dashboard: transaksi hari ini, booking aktif, pembatalan menunggu, pendapatan dummy, tabel transaksi
-- Terima/tolak pembatalan (stok dilepas dan catatan refund otomatis jika diterima)
-- CRUD alat camping + kategori, stok total, tarif harian, kondisi
-- CRUD jenis kamar dan unit kamar
+- Transaksi: pencarian, filter jenis dan status, pagination, konfirmasi/selesaikan booking
+- Terima/tolak pembatalan (stok dilepas dan catatan refund otomatis jika diterima), filter per status
+- CRUD alat camping + kategori, stok total, tarif harian, kondisi, pencarian, kolom stok yang sedang disewa;
+  alat dan kategori yang belum pernah dipakai bisa dihapus (yang sudah pernah disewa cukup dinonaktifkan)
+- CRUD jenis kamar dan unit kamar (unit yang belum pernah dipesan bisa dihapus)
 - CRUD artikel (minimal 3 artikel selalu tersedia)
-- Serah terima: pengambilan/pengembalian, kondisi baik/rusak/hilang dan nilai ganti rugi
+- Serah terima: pengambilan/pengembalian, kondisi baik/rusak/hilang dan nilai ganti rugi, pencarian booking
+- Export spreadsheet (.xlsx): transaksi, pembatalan, serah terima, alat & stok, unit kamar
 
 **Admin**
 - Semua fitur staff
 - Manajemen akun admin, staff, user
 - Manage Bookings: statistik, pencarian/filter, detail, konfirmasi (hanya jika pembayaran sudah Verified), tolak dengan alasan, tandai selesai
 - Manage Payments: statistik, pencarian/filter, detail + bukti transfer, verify/reject (dengan alasan), riwayat transaksi
-- Catatan tindakan staff (audit)
-- Dashboard dengan grafik booking/pembatalan per bulan dan pemakaian stok alat
+- Manage Destinations: tambah, edit (info, fasilitas, jam, foto utama, status), aktif/nonaktif/publish draft, hapus (hanya yang belum punya jenis kamar)
+- Kelola Akun: pencarian, filter role/status, pagination
+- Audit staff: filter pelaku, kata kunci, rentang tanggal, pagination (mencakup aktivitas export)
+- Pesan Masuk: pesan dari formulir Hubungi Kami, dengan pencarian dan filter kategori
+- Admin Profile: ubah data diri dan password
+- Dashboard dengan data nyata: grafik booking/pembatalan 6 bulan terakhir, destinasi populer, pemakaian stok alat, notifikasi
+- Laporan & Export: spreadsheet (.xlsx) per laporan atau **laporan lengkap multi-sheet** (ringkasan, booking, pembayaran,
+  refund, pembatalan, serah terima, alat, kamar, destinasi, akun, audit, pesan), dengan filter rentang tanggal.
+  File bisa dibuka di Excel atau diimpor ke Google Sheets (File → Import → Upload)
 
 ## Aturan bisnis dan validasi
 
@@ -81,7 +94,7 @@ Password disimpan dalam bentuk hash (`password_hash`) lewat seed database.
 ```
 travana/
 ├── config/        koneksi database
-├── includes/      header, navbar, sidebar, footer, auth, helpers, logika booking
+├── includes/      header, navbar, sidebar, footer, auth, helpers, logika booking, export.php (penulis .xlsx), reports.php (data laporan)
 ├── assets/        css, js, images, uploads
 ├── public/        halaman publik (beranda, destinasi, sewa alat, artikel, cek booking, login)
 ├── user/          halaman user (booking, pembayaran, riwayat, pembatalan, profil)

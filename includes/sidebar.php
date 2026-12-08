@@ -18,11 +18,17 @@ $menus = [
         'profile'      => ['Profil Saya',          'user/profile.php'],
     ],
     'staff' => ['dashboard' => ['Dashboard', 'staff/dashboard.php']] + $staffMenu,
-    'admin' => ['dashboard' => ['Dashboard', 'admin/admin-dashboard.php']] + $staffMenu + [
-        'users'   => ['Kelola Akun',  'admin/users.php'],
-        'staff'   => ['Kelola Staff', 'admin/staff.php'],
-        'logs'    => ['Audit Staff',  'admin/activity-logs.php'],
-        'reports' => ['Laporan',      'admin/reports.php'],
+    'admin' => [
+        'dashboard'     => ['Dashboard',           'admin/admin-dashboard.php'],
+        'destinations'  => ['Manage Destinations', 'admin/destinations.php'],
+        'bookings'      => ['Manage Bookings',     'admin/bookings.php'],
+        'payments'      => ['Manage Payments',     'admin/payments.php'],
+        'profile'       => ['Admin Profile',       'admin/profile.php'],
+        // Menu tambahan yang sudah berfungsi
+        'transactions'  => ['Transaksi',           'staff/transactions.php'],
+        'cancellations' => ['Pembatalan',          'staff/cancellations.php'],
+        'users'         => ['Kelola Akun',         'admin/users.php'],
+        'logs'          => ['Audit Staff',         'admin/activity-logs.php'],
     ],
 ];
 ?>

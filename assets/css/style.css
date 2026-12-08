@@ -148,3 +148,7 @@ a { color: var(--sage); }
 .admin-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; background: var(--forest); }
 .admin-login .auth-card { width: 100%; }
 .admin-login .brand { color: var(--forest); }
+
+/* Admin dashboard */
+.avatar.avatar-sm { width: 40px; height: 40px; font-size: 1.1rem; }
+.bar-sage { background: var(--sage); }

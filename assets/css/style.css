@@ -30,11 +30,22 @@ a { color: var(--sage); }
 .card { border: 0; border-radius: 1rem; box-shadow: 0 4px 16px rgba(37, 63, 53, .08); }
 
 .hero {
-    background: linear-gradient(135deg, var(--forest), var(--sage));
+    background: linear-gradient(rgba(20, 35, 29, .45), rgba(20, 35, 29, .65)), var(--hero-image) center / cover no-repeat;
     color: #fff;
-    padding: 6rem 0;
+    padding: 9rem 0 11rem;
 }
 .hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.5rem); }
+.search-box { margin-top: -4rem; position: relative; }
+.section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.card-photo { width: 100%; height: 200px; object-fit: cover; }
+.photo-empty { display: flex; align-items: center; justify-content: center; background: var(--sand); font-size: 3.5rem; }
+.badge-facility { background: var(--cream); color: var(--sage); font-weight: 500; }
+.why-icon { font-size: 2.5rem; }
+.cta { background: var(--forest); color: #fff; border-radius: 1.5rem; padding: 3.5rem 1.5rem; }
+.cta h2 { color: #fff; }
+.page-header { background: var(--sage); color: #fff; padding: 3rem 0; }
+.page-header h1 { color: #fff; }
+.pagination { --bs-pagination-color: var(--forest); --bs-pagination-active-bg: var(--forest); --bs-pagination-active-border-color: var(--forest); }
 
 .footer-travana { background: var(--forest); color: var(--cream); padding: 3rem 0 1.5rem; }
 .footer-travana h6 { color: var(--sand); }

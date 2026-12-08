@@ -138,3 +138,38 @@ document.querySelectorAll('[data-show-password]').forEach((box) => {
         }
     });
 })();
+
+// Ubah password: tombol lihat, indikator kekuatan, dan kecocokan konfirmasi
+(function () {
+    const form = document.getElementById('passwordForm');
+    if (!form) return;
+
+    form.querySelectorAll('.toggle-password').forEach((button) => {
+        button.addEventListener('click', () => {
+            const input = document.getElementById(button.dataset.target);
+            const hidden = input.type === 'password';
+            input.type = hidden ? 'text' : 'password';
+            button.textContent = hidden ? 'Tutup' : 'Lihat';
+        });
+    });
+
+    const bar = document.getElementById('strengthBar');
+    const text = document.getElementById('strengthText');
+    const match = document.getElementById('matchText');
+
+    form.addEventListener('input', () => {
+        const value = form.password.value;
+        const score = [value.length >= 8, /[a-z]/.test(value) && /[A-Z]/.test(value), /\d/.test(value), /[^A-Za-z0-9]/.test(value)]
+            .filter(Boolean).length;
+        const level = !value ? 0 : (value.length < 8 || score <= 2 ? 1 : (score === 3 ? 2 : 3));
+
+        bar.style.width = ['0', '33%', '66%', '100%'][level];
+        bar.className = 'progress-bar ' + ['', 'bg-danger', 'bg-warning', 'bg-success'][level];
+        text.textContent = ['Minimal 8 karakter.', 'Kekuatan: lemah', 'Kekuatan: sedang', 'Kekuatan: kuat'][level];
+
+        const confirmValue = form.password_confirm.value;
+        const same = confirmValue === value;
+        match.textContent = !confirmValue ? '' : (same ? 'Password cocok.' : 'Password belum sama.');
+        form.password_confirm.setCustomValidity(confirmValue && !same ? 'Password belum sama.' : '');
+    });
+})();

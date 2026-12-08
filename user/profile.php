@@ -17,6 +17,7 @@ include __DIR__ . '/../includes/header.php';
 <div class="d-flex flex-wrap gap-2 mb-3">
     <a class="btn btn-sm btn-outline-travana" href="<?= url('user/dashboard.php') ?>">Dashboard</a>
     <a class="btn btn-sm btn-outline-travana" href="<?= url('user/history.php') ?>">Riwayat Booking</a>
+    <a class="btn btn-sm btn-outline-travana" href="<?= url('user/change-password.php') ?>">Ubah Password</a>
 </div>
 
 <!-- Foto dan identitas -->

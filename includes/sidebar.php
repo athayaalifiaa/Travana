@@ -18,7 +18,7 @@ $menus = [
         'profile'      => ['Profil Saya',          'user/profile.php'],
     ],
     'staff' => ['dashboard' => ['Dashboard', 'staff/dashboard.php']] + $staffMenu,
-    'admin' => ['dashboard' => ['Dashboard', 'admin/dashboard.php']] + $staffMenu + [
+    'admin' => ['dashboard' => ['Dashboard', 'admin/admin-dashboard.php']] + $staffMenu + [
         'users'   => ['Kelola Akun',  'admin/users.php'],
         'staff'   => ['Kelola Staff', 'admin/staff.php'],
         'logs'    => ['Audit Staff',  'admin/activity-logs.php'],
@@ -39,7 +39,7 @@ $menus = [
             <a class="nav-link <?= $activePage === $key ? 'active' : '' ?>" href="<?= url($path) ?>"><?= $label ?></a>
             <?php endforeach; ?>
         </nav>
-        <form class="mt-4" method="post" action="<?= url('actions/logout.php') ?>">
+        <form class="mt-4" method="post" action="<?= url($role === 'user' ? 'actions/logout.php' : 'actions/admin-logout.php') ?>">
             <?= csrfField() ?>
             <button class="btn btn-sand w-100" type="submit">Logout</button>
         </form>

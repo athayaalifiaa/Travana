@@ -143,3 +143,8 @@ a { color: var(--sage); }
     --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(82, 107, 86, .35);
 }
 .accordion-header { font-family: 'Poppins', sans-serif; }
+
+/* Admin Portal */
+.admin-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; background: var(--forest); }
+.admin-login .auth-card { width: 100%; }
+.admin-login .brand { color: var(--forest); }

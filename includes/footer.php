@@ -22,7 +22,8 @@
             </div>
         </div>
         <hr>
-        <p class="small text-center mb-0">&copy; <?= date('Y') ?> Travana</p>
+        <p class="small text-center mb-0">&copy; <?= date('Y') ?> Travana &middot;
+            <a class="link-light" href="<?= url('public/admin-login.php') ?>">Admin Portal</a></p>
     </div>
 </footer>
 <?php endif; ?>

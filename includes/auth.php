@@ -1,7 +1,22 @@
 <?php
 date_default_timezone_set('Asia/Jakarta');
 
+// Admin/staff memakai cookie session sendiri, terpisah dari customer
+function isAdminArea(): bool
+{
+    $path = str_replace('\\', '/', $_SERVER['SCRIPT_FILENAME'] ?? '');
+    $folder = strtolower(basename(dirname($path)));
+    $file = strtolower(basename($path));
+    return in_array($folder, ['admin', 'staff'], true) || in_array($file, [
+        'admin-login.php', 'admin-login-process.php', 'admin-logout.php',
+        'user-process.php', 'booking-status.php', 'cancellation-decision.php',
+    ], true);
+}
+
 if (session_status() === PHP_SESSION_NONE) {
+    if (isAdminArea()) {
+        session_name('TRAVANA_ADMIN');
+    }
     session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 }
 
@@ -10,6 +25,11 @@ if (!defined('BASE_URL')) {
     $root = str_replace('\\', '/', realpath(__DIR__ . '/..'));
     $doc  = rtrim(str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'])), '/');
     define('BASE_URL', rtrim(substr($root, strlen($doc)), '/'));
+}
+
+// Sisa session admin/staff lama tidak berlaku di area customer
+if (!isAdminArea() && isset($_SESSION['role']) && $_SESSION['role'] !== 'user') {
+    $_SESSION = [];
 }
 
 function url(string $path = ''): string
@@ -30,7 +50,13 @@ function isLoggedIn(): bool
 function dashboardUrl(): string
 {
     $role = $_SESSION['role'] ?? 'user';
-    return url($role === 'staff' ? 'staff/transactions.php' : $role . '/dashboard.php');
+    $pages = ['user' => 'user/dashboard.php', 'staff' => 'staff/transactions.php', 'admin' => 'admin/admin-dashboard.php'];
+    return url($pages[$role]);
+}
+
+function loginUrl(): string
+{
+    return url(isAdminArea() ? 'public/admin-login.php' : 'public/login.php');
 }
 
 // Contoh: requireRole('staff', 'admin');
@@ -42,7 +68,7 @@ function requireRole(string ...$roles): void
         if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $_SESSION['redirect'] = $_SERVER['REQUEST_URI'];
         }
-        header('Location: ' . url('public/login.php'));
+        header('Location: ' . loginUrl());
         exit;
     }
     // Akun yang dinonaktifkan atau diubah rolenya langsung mengikuti data terbaru
@@ -53,7 +79,7 @@ function requireRole(string ...$roles): void
         $current = $stmt->fetch();
         if (!$current) {
             $_SESSION = [];
-            header('Location: ' . url('public/login.php'));
+            header('Location: ' . loginUrl());
             exit;
         }
         $_SESSION['name'] = $current['name'];

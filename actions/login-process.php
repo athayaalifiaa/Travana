@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 verifyCsrf();
 
-$stmt = $pdo->prepare("SELECT id, name, password, role FROM users WHERE email = ? AND status = 'active'");
+$stmt = $pdo->prepare("SELECT id, name, password, role FROM users WHERE email = ? AND status = 'active' AND role = 'user'");
 $stmt->execute([strtolower(post('email'))]);
 $user = $stmt->fetch();
 

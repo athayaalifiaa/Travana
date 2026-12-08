@@ -12,7 +12,8 @@
             </div>
             <div class="col-md-4" id="tentang">
                 <h6>Tentang Kami</h6>
-                <p class="mb-0">Platform booking glamping dan penyewaan perlengkapan camping.</p>
+                <p class="mb-2">Platform booking glamping dan penyewaan perlengkapan camping.</p>
+                <a class="link-light" href="<?= url('public/about.php') ?>">Selengkapnya</a>
             </div>
             <div class="col-md-4" id="kontak">
                 <h6>Kontak</h6>

@@ -121,3 +121,8 @@ a { color: var(--sage); }
 }
 
 .account-nav { --bs-list-group-active-bg: var(--forest); --bs-list-group-active-border-color: var(--forest); }
+
+/* About */
+.hero-about { padding: 8rem 0; }
+.about-photo { width: 100%; height: 320px; object-fit: cover; border-radius: 1rem; }
+.value-card { border-top: 4px solid var(--sage); }

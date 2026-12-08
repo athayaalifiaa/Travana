@@ -36,6 +36,8 @@ function dashboardUrl(): string
 // Contoh: requireRole('staff', 'admin');
 function requireRole(string ...$roles): void
 {
+    // Halaman akun tidak disimpan browser, jadi tombol Back tidak menampilkannya setelah logout
+    header('Cache-Control: no-store, max-age=0');
     if (!isLoggedIn()) {
         if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $_SESSION['redirect'] = $_SERVER['REQUEST_URI'];

@@ -6,7 +6,7 @@ requireRole('user');
 expireBookings($pdo);
 
 $stmt = $pdo->prepare(
-    "SELECT b.*, p.id AS payment_id, p.status AS payment_status, p.expires_at
+    "SELECT b.*, p.id AS payment_id, p.status AS payment_status, p.expires_at, p.reject_reason
      FROM bookings b
      JOIN payments p ON p.booking_id = b.id AND p.payment_type = 'payment'
      WHERE b.booking_code = ? AND b.user_id = ?"
@@ -17,10 +17,12 @@ $booking = $stmt->fetch();
 if (!$booking) {
     redirect('user/history.php');
 }
-if ($booking['status'] !== 'pending' || $booking['payment_status'] !== 'pending') {
+if ($booking['status'] !== 'pending' || !in_array($booking['payment_status'], ['pending', 'rejected'], true)) {
     flash('error', $booking['status'] === 'cancelled'
         ? 'Booking sudah dibatalkan atau melewati batas pembayaran.'
-        : 'Booking ini tidak menunggu pembayaran.');
+        : ($booking['payment_status'] === 'waiting'
+            ? 'Bukti pembayaran sudah dikirim dan sedang diverifikasi admin.'
+            : 'Booking ini tidak menunggu pembayaran.'));
     redirect('user/booking-detail.php?code=' . urlencode($booking['booking_code']));
 }
 if (!$booking['expires_at']) {
@@ -72,6 +74,10 @@ include __DIR__ . '/../includes/header.php';
     </nav>
     <h1 class="mb-1">Pembayaran</h1>
     <p><?= e($booking['booking_code']) ?> &middot; simulasi, tidak ada uang yang ditransfer</p>
+    <?php if ($booking['payment_status'] === 'rejected'): ?>
+        <div class="alert alert-danger"><strong>Pembayaran sebelumnya ditolak admin.</strong>
+            <?= $booking['reject_reason'] ? 'Alasan: ' . e($booking['reject_reason']) . '.' : '' ?> Silakan kirim ulang bukti pembayaran yang benar.</div>
+    <?php endif; ?>
     <?php if ($message = flash('error')): ?><div class="alert alert-danger"><?= e($message) ?></div><?php endif; ?>
 
     <!-- 2. Countdown -->
@@ -80,7 +86,7 @@ include __DIR__ . '/../includes/header.php';
         <strong class="h4 mb-0" id="countdown" data-seconds="<?= $seconds ?>"></strong>
     </div>
 
-    <form id="paymentForm" method="post" action="<?= url('actions/payment-process.php') ?>" data-room="<?= (float) $roomTotal ?>">
+    <form id="paymentForm" method="post" enctype="multipart/form-data" action="<?= url('actions/payment-process.php') ?>" data-room="<?= (float) $roomTotal ?>">
         <?= csrfField() ?>
         <input type="hidden" name="code" value="<?= e($booking['booking_code']) ?>">
         <div class="row g-4">
@@ -130,6 +136,18 @@ include __DIR__ . '/../includes/header.php';
                         <p class="small mb-0">QRIS dummy</p>
                     </div>
                 </section>
+
+                <section class="card p-4 mt-3">
+                    <h5>Bukti Pembayaran</h5>
+                    <p class="small">Unggah screenshot atau foto bukti transfer. Pembayaran dikonfirmasi setelah diverifikasi admin.</p>
+                    <label class="form-label" for="transferAmount">Nominal yang dibayarkan</label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Rp</span>
+                        <input class="form-control" type="number" id="transferAmount" name="transfer_amount" min="1" step="1" value="<?= (int) $booking['total_price'] ?>" required>
+                    </div>
+                    <label class="form-label" for="proof">File bukti (JPG, PNG, WEBP, atau PDF, maks. 2 MB)</label>
+                    <input class="form-control" type="file" id="proof" name="proof" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+                </section>
             </div>
 
             <div class="col-lg-5">
@@ -150,7 +168,7 @@ include __DIR__ . '/../includes/header.php';
                     <hr>
                     <div class="d-flex justify-content-between h5 mb-3"><span>Total</span><span data-total><?= rupiah($booking['total_price']) ?></span></div>
                     <!-- 6. Tombol bayar -->
-                    <button class="btn btn-travana btn-lg" type="submit">Bayar Sekarang</button>
+                    <button class="btn btn-travana btn-lg" type="submit">Kirim Bukti Pembayaran</button>
                 </section>
             </div>
         </div>

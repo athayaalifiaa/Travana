@@ -9,7 +9,7 @@ function expireBookings(PDO $pdo): void
         "UPDATE bookings SET status = 'cancelled'
          WHERE status = 'pending' AND id IN (
              SELECT booking_id FROM payments
-             WHERE payment_type = 'payment' AND status = 'pending' AND expires_at < ?
+             WHERE payment_type = 'payment' AND status IN ('pending', 'rejected') AND expires_at < ?
          )"
     )->execute([date('Y-m-d H:i:s')]);
 }

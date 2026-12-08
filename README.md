@@ -22,7 +22,7 @@ Aplikasi web full-stack untuk **booking glamping** dan **penyewaan perlengkapan 
 3. Import berurutan dari folder `database/`:
    1. `travana_db.sql`
    2. `update_booking.sql`, `update_detail.sql`, `update_payment.sql`, `update_profile.sql`
-   3. `update_handover.sql`, `update_articles.sql`
+   3. `update_handover.sql`, `update_articles.sql`, `update_payment_verification.sql`
 4. Buka `http://localhost/travana/public/index.php`.
 5. Koneksi database ada di `config/database.php` (default XAMPP: user `root`, tanpa password).
 
@@ -43,7 +43,7 @@ Password disimpan dalam bentuk hash (`password_hash`) lewat seed database.
 - Register dan login (email + password)
 - Booking glamping dengan cek kamar per rentang tanggal dan pilihan asuransi
 - Sewa alat dengan validasi stok per rentang tanggal
-- Pembayaran dummy (transfer bank, e-wallet, QRIS) dengan batas waktu 60 menit
+- Pembayaran dummy (transfer bank, e-wallet, QRIS) dengan batas waktu 60 menit; customer mengunggah bukti pembayaran, lalu booking dikonfirmasi setelah admin memverifikasi
 - Cek booking tanpa login: kode booking + email/telepon, tampil kartu/QR dummy dan checklist serah terima
 - Dashboard: riwayat, status, pembatalan, edit profil
 
@@ -58,6 +58,7 @@ Password disimpan dalam bentuk hash (`password_hash`) lewat seed database.
 **Admin**
 - Semua fitur staff
 - Manajemen akun admin, staff, user
+- Manage Payments: statistik, pencarian/filter, detail + bukti transfer, verify/reject (dengan alasan), riwayat transaksi
 - Catatan tindakan staff (audit)
 - Dashboard dengan grafik booking/pembatalan per bulan dan pemakaian stok alat
 

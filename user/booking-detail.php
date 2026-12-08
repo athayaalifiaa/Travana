@@ -29,9 +29,9 @@ $stmt = $pdo->prepare(
 $stmt->execute([$booking['id']]);
 $items = $stmt->fetchAll();
 
-$stmt = $pdo->prepare("SELECT method, status, paid_at FROM payments WHERE booking_id = ? AND payment_type = 'payment' ORDER BY id LIMIT 1");
+$stmt = $pdo->prepare("SELECT method, status, paid_at, reject_reason FROM payments WHERE booking_id = ? AND payment_type = 'payment' ORDER BY id LIMIT 1");
 $stmt->execute([$booking['id']]);
-$payment = $stmt->fetch() ?: ['method' => '', 'status' => 'pending', 'paid_at' => null];
+$payment = $stmt->fetch() ?: ['method' => '', 'status' => 'pending', 'paid_at' => null, 'reject_reason' => null];
 
 $stmt = $pdo->prepare('SELECT status, refund_amount, reason, staff_note FROM cancellations WHERE booking_id = ?');
 $stmt->execute([$booking['id']]);
@@ -50,8 +50,12 @@ $damage = $stmt->fetch();
 
 $today = date('Y-m-d');
 $view  = $booking['status'] === 'confirmed' && $booking['end_date'] < $today ? 'completed' : $booking['status'];
+if ($view === 'pending' && $payment['status'] === 'waiting') {
+    $view = 'verifying';
+}
 $labels = [
     'pending'   => ['Menunggu pembayaran', 'warning text-dark'],
+    'verifying' => ['Menunggu verifikasi', 'info text-dark'],
     'confirmed' => ['Dikonfirmasi',        'success'],
     'completed' => ['Selesai',             'secondary'],
     'cancelled' => ['Dibatalkan',          'danger'],
@@ -135,11 +139,14 @@ include __DIR__ . '/../includes/header.php';
             <hr>
             <div class="d-flex justify-content-between h5"><span>Total</span><span><?= rupiah($booking['total_price']) ?></span></div>
             <p class="mb-0">
-                Status: <strong><?= $payment['status'] === 'paid' ? 'Lunas' : 'Belum dibayar' ?></strong>
-                <?php if ($payment['status'] === 'paid'): ?>
+                Status: <strong><?= ['paid' => 'Lunas', 'waiting' => 'Menunggu verifikasi admin', 'rejected' => 'Ditolak'][$payment['status']] ?? 'Belum dibayar' ?></strong>
+                <?php if (in_array($payment['status'], ['paid', 'waiting'], true)): ?>
                     &middot; <?= e($methods[$payment['method']] ?? $payment['method']) ?> &middot; <?= tanggal($payment['paid_at']) ?>
                 <?php endif; ?>
             </p>
+            <?php if ($payment['status'] === 'rejected'): ?>
+                <p class="text-danger small mt-2 mb-0">Alasan penolakan: <?= e($payment['reject_reason'] ?: '-') ?>. Kirim ulang bukti pembayaran sebelum batas waktu.</p>
+            <?php endif; ?>
         </section>
 
         <?php if ($cancel): ?>
@@ -171,7 +178,7 @@ include __DIR__ . '/../includes/header.php';
         <?php endif; ?>
 
         <div class="d-grid gap-2 no-print">
-            <?php if ($view === 'pending'): ?>
+            <?php if ($view === 'pending' && in_array($payment['status'], ['pending', 'rejected'], true)): ?>
                 <a class="btn btn-travana" href="<?= url('user/payment.php?code=' . $code) ?>">Bayar Sekarang</a>
             <?php endif; ?>
             <button class="btn btn-sand" type="button" onclick="window.print()">Cetak</button>

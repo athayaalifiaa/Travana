@@ -11,3 +11,6 @@ Thumbs.db
 
 /assets/uploads/*
 !/assets/uploads/.gitkeep
+/storage/payment-proofs/*
+!/storage/payment-proofs/.gitkeep
+!/storage/payment-proofs/.htaccess

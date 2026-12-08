@@ -85,10 +85,15 @@ document.querySelectorAll('[data-show-password]').forEach((box) => {
         const feeBox = document.getElementById('insuranceFee');
         if (feeBox) feeBox.textContent = rupiah(fee);
         document.querySelectorAll('[data-total]').forEach((el) => { el.textContent = rupiah(total); });
+        // Nominal yang dibayarkan mengikuti total, selama belum diubah manual
+        const amount = document.getElementById('transferAmount');
+        if (amount && !amount.dataset.touched) amount.value = total;
         document.querySelectorAll('[data-method]').forEach((el) => { el.hidden = el.dataset.method !== form.method_pay.value; });
     }
 
     const interval = setInterval(tick, 1000);
+    const amountInput = document.getElementById('transferAmount');
+    if (amountInput) amountInput.addEventListener('input', () => { amountInput.dataset.touched = '1'; });
     form.addEventListener('change', update);
     tick();
     update();

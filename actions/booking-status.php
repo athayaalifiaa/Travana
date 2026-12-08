@@ -11,6 +11,14 @@ $id = (int) post('id');
 $status = post('status');
 $from = ['confirmed' => 'pending', 'completed' => 'confirmed'][$status] ?? null;
 
+// Booking yang pembayarannya sedang diverifikasi dikonfirmasi lewat Manage Payments (admin)
+$stmt = $pdo->prepare("SELECT COUNT(*) FROM payments WHERE booking_id = ? AND payment_type = 'payment' AND status IN ('waiting', 'rejected')");
+$stmt->execute([$id]);
+if ($status === 'confirmed' && $stmt->fetchColumn()) {
+    flash('error', 'Pembayaran booking ini menunggu verifikasi admin di Manage Payments.');
+    redirect('staff/transactions.php');
+}
+
 if ($from) {
     $pdo->beginTransaction();
     $stmt = $pdo->prepare('UPDATE bookings SET status = ? WHERE id = ? AND status = ?');

@@ -136,3 +136,70 @@ function logAction(PDO $pdo, string $action, string $description): void
     $pdo->prepare('INSERT INTO staff_logs (staff_id, action, description) VALUES (?, ?, ?)')
         ->execute([$_SESSION['user_id'], $action, $description]);
 }
+
+// ===== Pembayaran =====
+function paymentCode(int $id): string
+{
+    return 'PAY-' . str_pad((string) $id, 5, '0', STR_PAD_LEFT);
+}
+
+function paymentMethodLabel(?string $method): string
+{
+    $labels = ['bank_transfer' => 'Transfer Bank', 'ewallet' => 'E-Wallet', 'qris' => 'QRIS', 'simulasi' => 'Simulasi'];
+    return $labels[$method ?? ''] ?? ($method ?: '-');
+}
+
+// waiting = menunggu verifikasi admin, paid = terverifikasi
+function paymentBadge(string $status): string
+{
+    $map = [
+        'waiting'  => ['Pending',  'warning text-dark'],
+        'paid'     => ['Verified', 'success'],
+        'rejected' => ['Rejected', 'danger'],
+        'pending'  => ['Unpaid',   'secondary'],
+        'refunded' => ['Refunded', 'info text-dark'],
+    ];
+    [$label, $color] = $map[$status] ?? [$status, 'secondary'];
+    return '<span class="badge bg-' . $color . '">' . e($label) . '</span>';
+}
+
+// Simpan bukti pembayaran ke storage/payment-proofs (tidak bisa dibuka lewat URL langsung).
+// Mengembalikan nama file, atau melempar RuntimeException jika file tidak valid.
+function uploadPaymentProof(string $field): string
+{
+    if (empty($_FILES[$field]) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE) {
+        throw new RuntimeException('Bukti pembayaran wajib diunggah.');
+    }
+    $file = $_FILES[$field];
+    if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] > 2 * 1024 * 1024) {
+        throw new RuntimeException('Bukti pembayaran gagal diunggah atau lebih dari 2 MB.');
+    }
+    $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'application/pdf' => 'pdf'];
+    $mime  = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    if (!isset($types[$mime])) {
+        throw new RuntimeException('Format bukti harus JPG, PNG, WEBP, atau PDF.');
+    }
+    $dir = __DIR__ . '/../storage/payment-proofs';
+    if (!is_dir($dir) && !mkdir($dir, 0755, true)) {
+        throw new RuntimeException('Folder penyimpanan bukti tidak bisa dibuat.');
+    }
+    $name = bin2hex(random_bytes(12)) . '.' . $types[$mime];
+    if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $name)) {
+        throw new RuntimeException('Bukti pembayaran gagal disimpan.');
+    }
+    return $name;
+}
+
+function deletePaymentProof(?string $file): void
+{
+    $path = __DIR__ . '/../storage/payment-proofs/' . basename((string) $file);
+    if ($file && is_file($path)) {
+        unlink($path);
+    }
+}
+
+function logPayment(PDO $pdo, int $paymentId, string $action, ?string $note, ?int $actorId): void
+{
+    $pdo->prepare('INSERT INTO payment_logs (payment_id, action, note, actor_id) VALUES (?, ?, ?, ?)')
+        ->execute([$paymentId, $action, $note, $actorId]);
+}

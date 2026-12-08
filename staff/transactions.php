@@ -4,7 +4,9 @@ require_once __DIR__ . '/../includes/helpers.php';
 requireRole('staff', 'admin');
 
 $bookings = $pdo->query(
-    'SELECT b.*, u.name FROM bookings b JOIN users u ON u.id = b.user_id ORDER BY b.id DESC'
+    "SELECT b.*, u.name,
+            (SELECT p.status FROM payments p WHERE p.booking_id = b.id AND p.payment_type = 'payment' ORDER BY p.id LIMIT 1) AS pay_status
+     FROM bookings b JOIN users u ON u.id = b.user_id ORDER BY b.id DESC"
 )->fetchAll();
 
 $pageTitle = 'Transaksi'; $activePage = 'transactions'; $layout = 'dashboard';
@@ -21,7 +23,9 @@ include __DIR__ . '/../includes/header.php';
             <?php
             $next = $b['status'] === 'pending' ? ['confirmed', 'Konfirmasi']
                   : ($b['status'] === 'confirmed' && $b['end_date'] <= date('Y-m-d') ? ['completed', 'Selesai'] : null);
-            if ($next): ?>
+            if ($next && $next[0] === 'confirmed' && in_array($b['pay_status'], ['waiting', 'rejected'], true)): ?>
+                <span class="small">Menunggu verifikasi admin</span>
+            <?php elseif ($next): ?>
                 <form method="post" action="<?= url('actions/booking-status.php') ?>">
                     <?= csrfField() ?>
                     <input type="hidden" name="id" value="<?= (int) $b['id'] ?>">

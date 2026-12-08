@@ -19,7 +19,7 @@ document.addEventListener('click', function (event) {
             output.textContent = '-';
             return;
         }
-        const nights = Math.round((end - start) / 86400000) + 1;
+        const nights = Math.round((end - start) / 86400000);
         const room = Number(form.room_type.selectedOptions[0].dataset.price);
         const insurance = Number(form.insurance.selectedOptions[0].dataset.price);
         output.textContent = 'Rp' + (room * nights + insurance).toLocaleString('id-ID');

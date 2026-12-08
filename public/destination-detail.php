@@ -70,7 +70,7 @@ include __DIR__ . '/../includes/header.php';
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="<?= url('public/index.php') ?>">Home</a></li>
-            <li class="breadcrumb-item"><a href="<?= url('public/index.php') ?>">Destinasi</a></li>
+            <li class="breadcrumb-item"><a href="<?= url('public/destinations.php') ?>">Destinasi</a></li>
             <li class="breadcrumb-item active" aria-current="page"><?= e($destination['name']) ?></li>
         </ol>
     </nav>

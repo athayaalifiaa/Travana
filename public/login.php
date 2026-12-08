@@ -22,8 +22,11 @@ include __DIR__ . '/../includes/header.php';
             <input class="form-check-input" type="checkbox" id="show" data-show-password>
             <label class="form-check-label" for="show">Tampilkan password</label>
         </div>
-        <button class="btn btn-travana mb-3" type="submit">Masuk</button>
-        <p class="mb-0 text-center">Belum punya akun? <a href="<?= url('public/register.php') ?>">Daftar</a></p>
+        <div class="d-grid gap-2">
+            <button class="btn btn-travana auth-btn" type="submit">Masuk</button>
+            <div class="auth-divider">Belum punya akun?</div>
+            <a class="btn btn-outline-travana auth-btn" href="<?= url('public/register.php') ?>">Daftar Akun</a>
+        </div>
     </form>
 </div>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

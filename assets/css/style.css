@@ -97,3 +97,14 @@ a { color: var(--sage); }
     display: flex; align-items: center; justify-content: center;
     background: var(--sage); color: #fff; font-size: 3rem;
 }
+
+/* Tombol halaman login */
+.auth-btn { height: 48px; display: flex; align-items: center; justify-content: center; }
+.btn-outline-travana { border: 1.5px solid var(--forest); color: var(--forest); }
+.btn-outline-travana:hover { background: var(--forest); color: #fff; }
+.auth-divider { display: flex; align-items: center; gap: .75rem; font-size: .875rem; margin: .5rem 0; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; border-top: 1px solid var(--sand); }
+
+/* Dashboard user */
+.welcome { background: linear-gradient(135deg, var(--forest), var(--sage)); color: #fff; }
+.welcome h2 { color: #fff; }

@@ -108,3 +108,8 @@ a { color: var(--sage); }
 /* Dashboard user */
 .welcome { background: linear-gradient(135deg, var(--forest), var(--sage)); color: #fff; }
 .welcome h2 { color: #fff; }
+
+@media print {
+    .sidebar, .no-print, .dashboard-content > button { display: none !important; }
+    .qr-dummy span.on { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

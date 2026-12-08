@@ -28,7 +28,7 @@ include __DIR__ . '/../includes/header.php';
     <select class="form-select mb-3" id="booking_id" name="booking_id" required>
         <option value="">Pilih booking</option>
         <?php foreach ($eligible as $b): ?>
-            <option value="<?= (int) $b['id'] ?>"><?= e($b['booking_code']) ?> (<?= tanggal($b['start_date']) ?>)</option>
+            <option value="<?= (int) $b['id'] ?>" <?= (int) query('booking') === (int) $b['id'] ? 'selected' : '' ?>><?= e($b['booking_code']) ?> (<?= tanggal($b['start_date']) ?>)</option>
         <?php endforeach; ?>
     </select>
     <label class="form-label" for="reason">Alasan</label>

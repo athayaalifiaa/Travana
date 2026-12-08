@@ -65,7 +65,7 @@ include __DIR__ . '/../includes/header.php';
                 <p class="mb-1"><?= tanggal($b['start_date']) ?> - <?= tanggal($b['end_date']) ?></p>
                 <p class="fw-semibold"><?= rupiah($b['total_price']) ?></p>
                 <div class="d-flex gap-2 mt-auto">
-                    <?php if ($b['status'] === 'pending'): ?>
+                    <?php if ($b['status'] === 'pending' && $b['booking_type'] === 'glamping'): ?>
                         <a class="btn btn-sm btn-travana" href="<?= url('user/payment.php?code=' . $code) ?>">Bayar Sekarang</a>
                     <?php endif; ?>
                     <a class="btn btn-sm btn-sand" href="<?= url('user/booking-detail.php?code=' . $code) ?>">Detail</a>

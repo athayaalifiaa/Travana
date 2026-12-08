@@ -1,5 +1,18 @@
 <?php
 const MAX_NIGHTS = 30;
+const PAYMENT_MINUTES = 60;
+
+// Booking yang lewat batas bayar dibatalkan agar kamarnya kosong kembali
+function expireBookings(PDO $pdo): void
+{
+    $pdo->prepare(
+        "UPDATE bookings SET status = 'cancelled'
+         WHERE status = 'pending' AND id IN (
+             SELECT booking_id FROM payments
+             WHERE payment_type = 'payment' AND status = 'pending' AND expires_at < ?
+         )"
+    )->execute([date('Y-m-d H:i:s')]);
+}
 
 // Mengembalikan pesan kesalahan, atau '' jika data valid
 function validateStay(string $checkin, string $checkout, int $guests, int $qty): string
@@ -30,6 +43,7 @@ function nights(string $checkin, string $checkout): int
 // ID kamar yang kosong pada rentang tanggal
 function availableRooms(PDO $pdo, int $roomTypeId, string $checkin, string $checkout): array
 {
+    expireBookings($pdo);
     $stmt = $pdo->prepare(
         "SELECT r.id FROM rooms r
          WHERE r.room_type_id = ? AND r.status = 'available'

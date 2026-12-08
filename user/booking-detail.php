@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../includes/booking.php';
+expireBookings($pdo);
 requireRole('user');
 
 $stmt = $pdo->prepare('SELECT * FROM bookings WHERE booking_code = ? AND user_id = ?');
@@ -35,6 +37,9 @@ include __DIR__ . '/../includes/header.php';
         <div class="card p-4">
             <h4><?= e($booking['booking_code']) ?></h4>
             <p><?= statusBadge($booking['status']) ?></p>
+            <?php if ($booking['status'] === 'pending'): ?>
+                <p><a class="btn btn-travana" href="<?= url('user/payment.php?code=' . urlencode($booking['booking_code'])) ?>">Bayar Sekarang</a></p>
+            <?php endif; ?>
             <?php foreach ($items as $item): ?>
                 <p class="mb-1"><?= e($item['destination']) ?> &middot; <?= e($item['room']) ?> (<?= e($item['room_number']) ?>)</p>
             <?php endforeach; ?>

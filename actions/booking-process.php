@@ -92,14 +92,15 @@ try {
         $detail->execute([$bookingId, $roomId, $price, $perRoom]);
     }
 
-    $pdo->prepare('INSERT INTO payments (booking_id, amount) VALUES (?, ?)')->execute([$bookingId, $total]);
+    $pdo->prepare('INSERT INTO payments (booking_id, amount, expires_at) VALUES (?, ?, ?)')
+        ->execute([$bookingId, $total, date('Y-m-d H:i:s', time() + PAYMENT_MINUTES * 60)]);
     $pdo->commit();
 } catch (PDOException $ex) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
     error_log($ex->getMessage());
-    back('Booking gagal disimpan. Pastikan update_booking.sql sudah diimpor, lalu coba lagi.');
+    back('Booking gagal disimpan. Pastikan update_booking.sql dan update_payment.sql sudah diimpor, lalu coba lagi.');
 }
 
-redirect('user/booking-detail.php?code=' . urlencode($code));
+redirect('user/payment.php?code=' . urlencode($code));

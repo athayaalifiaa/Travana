@@ -99,7 +99,7 @@ include __DIR__ . '/../includes/header.php';
     <?php if ($problem): ?>
         <div class="alert alert-warning"><?= e($problem) ?></div>
     <?php else: ?>
-    <form method="post" action="<?= url('actions/booking-process.php') ?>" id="orderForm">
+    <form method="post" action="<?= url('user/booking-summary.php') ?>" id="orderForm">
         <?= csrfField() ?>
         <input type="hidden" name="id" value="<?= $id ?>">
         <input type="hidden" name="room_type" value="<?= (int) $room['id'] ?>">
@@ -143,7 +143,7 @@ include __DIR__ . '/../includes/header.php';
                     <div class="d-flex justify-content-between mb-3">
                         <strong>Estimasi total</strong><strong id="total" data-subtotal="<?= (float) $subtotal ?>"><?= rupiah($subtotal) ?></strong>
                     </div>
-                    <button class="btn btn-travana" type="submit">Konfirmasi Pemesanan</button>
+                    <button class="btn btn-travana" type="submit">Lanjut ke Ringkasan</button>
                 </div>
             </div>
         </div>

@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../includes/booking.php';
+expireBookings($pdo);
 
 $id = (int) query('id');
 $stmt = $pdo->prepare("SELECT * FROM destinations WHERE id = ? AND status = 'active'");

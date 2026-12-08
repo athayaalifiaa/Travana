@@ -90,3 +90,10 @@ a { color: var(--sage); }
 
 .qr-dummy { display: grid; grid-template-columns: repeat(12, 14px); grid-auto-rows: 14px; padding: 12px; background: #fff; width: max-content; }
 .qr-dummy .on { background: #000; }
+
+.success-card { max-width: 600px; }
+.success-icon {
+    width: 88px; height: 88px; margin: 0 auto 1rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--sage); color: #fff; font-size: 3rem;
+}

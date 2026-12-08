@@ -1,0 +1,3 @@
+USE travana_db;
+
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS expires_at DATETIME NULL;

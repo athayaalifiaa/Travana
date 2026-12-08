@@ -1,0 +1,32 @@
+<?php
+$menu = [
+    'home'         => ['Home',      'public/index.php'],
+    'destinations' => ['Destinasi', 'public/destinations.php'],
+    'equipment'    => ['Sewa Alat', 'public/equipment.php'],
+    'articles'     => ['Artikel',   'public/articles.php'],
+];
+?>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-travana sticky-top">
+    <div class="container">
+        <a class="navbar-brand brand" href="<?= url('public/index.php') ?>">travana.</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Buka menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                <?php foreach ($menu as $key => [$label, $path]): ?>
+                <li class="nav-item">
+                    <a class="nav-link <?= $activePage === $key ? 'active' : '' ?>" href="<?= url($path) ?>"><?= $label ?></a>
+                </li>
+                <?php endforeach; ?>
+                <li class="nav-item">
+                    <?php if (isLoggedIn()): ?>
+                        <a class="btn btn-sand" href="<?= dashboardUrl() ?>">Dashboard</a>
+                    <?php else: ?>
+                        <a class="btn btn-sand" href="<?= url('public/login.php') ?>">Login</a>
+                    <?php endif; ?>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

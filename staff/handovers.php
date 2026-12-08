@@ -21,7 +21,7 @@ $history = $pdo->query(
 $pageTitle = 'Serah Terima'; $activePage = 'handovers'; $layout = 'dashboard';
 include __DIR__ . '/../includes/header.php';
 ?>
-<p>Catat pengambilan dan pengembalian. Jika alat atau kamar rusak/hilang, isi nilai ganti rugi yang harus dibayar penyewa.</p>
+<p>Catat pengambilan dan pengembalian. Jika perlengkapan kamar rusak/hilang, isi nilai ganti rugi yang harus dibayar penyewa.</p>
 <?php foreach ($bookings as $b): ?>
 <div class="card p-3 mb-3">
     <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">

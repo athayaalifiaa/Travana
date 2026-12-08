@@ -30,7 +30,6 @@ statCards([
 ]);
 ?>
 <div class="d-flex flex-wrap gap-2 mb-4">
-    <a class="btn btn-travana" href="equipment.php">Kelola Alat</a>
     <a class="btn btn-travana" href="rooms.php">Kelola Kamar</a>
     <a class="btn btn-travana" href="articles.php">Kelola Artikel</a>
     <a class="btn btn-travana" href="cancellations.php">Pembatalan</a>

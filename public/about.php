@@ -4,7 +4,6 @@ require_once __DIR__ . '/../includes/helpers.php';
 $missions = [
     'Memudahkan pencarian dan pemesanan glamping dalam satu platform.',
     'Menyediakan informasi harga, fasilitas, dan ketersediaan yang jelas.',
-    'Menghadirkan pilihan sewa perlengkapan camping yang praktis.',
     'Mengajak pengguna menikmati alam secara bertanggung jawab.',
 ];
 $reasons = [
@@ -39,8 +38,6 @@ include __DIR__ . '/../includes/header.php';
             <h2>Tentang Travana</h2>
             <p>Travana adalah platform layanan wisata glamping yang membantu kamu mencari tempat menginap di alam,
                melihat fasilitas dan tarif, lalu memesannya secara online.</p>
-            <p class="mb-0">Selain glamping, Travana juga menyediakan layanan penyewaan perlengkapan camping seperti
-               tenda, sleeping bag, dan kompor portable.</p>
         </div>
         <div class="col-lg-6"><img class="about-photo" src="<?= imageUrl('lake.jpg') ?>" alt="Glamping di tepi danau"></div>
     </div>
@@ -52,10 +49,10 @@ include __DIR__ . '/../includes/header.php';
         <div class="row g-4 align-items-center flex-lg-row-reverse">
             <div class="col-lg-6">
                 <h2>Cerita Kami</h2>
-                <p>Travana berawal dari satu masalah sederhana: ingin berlibur ke alam, tetapi informasi tempat,
-                   harga, dan perlengkapan sering tersebar dan membingungkan.</p>
+                <p>Travana berawal dari satu masalah sederhana: ingin berlibur ke alam, tetapi informasi tempat
+                   dan harga sering tersebar dan membingungkan.</p>
                 <p class="mb-0">Dari situ Travana dirancang sebagai satu tempat untuk merencanakan perjalanan,
-                   mulai dari memilih lokasi sampai menyiapkan perlengkapan.</p>
+                   mulai dari memilih lokasi sampai memesan tempat menginap.</p>
             </div>
             <div class="col-lg-6"><img class="about-photo" src="<?= imageUrl('bromo.jpg') ?>" alt="Glamping berlatar gunung"></div>
         </div>

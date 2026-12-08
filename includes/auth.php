@@ -9,8 +9,8 @@ function isAdminArea(): bool
     $file = strtolower(basename($path));
     return in_array($folder, ['admin', 'staff'], true) || in_array($file, [
         'admin-login.php', 'admin-login-process.php', 'admin-logout.php',
-        'user-process.php', 'booking-status.php', 'cancellation-decision.php',
-        'article-process.php', 'equipment-process.php', 'handover-process.php', 'room-process.php',
+        'user-process.php', 'booking-status.php', 'cancellation-decision.php', 'destination-process.php',
+        'article-process.php', 'handover-process.php', 'room-process.php',
     ], true);
 }
 

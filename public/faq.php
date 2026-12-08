@@ -13,7 +13,7 @@ $faqs = [
     ['booking', 'Bagaimana cara booking glamping?', 'Pilih destinasi, klik Booking Sekarang, isi tanggal, jumlah pengunjung, tipe kamar, dan data pemesan, lalu periksa ringkasan dan konfirmasi.'],
     ['booking', 'Apakah harus punya akun untuk booking?', 'Ya. Kamu perlu daftar atau login terlebih dahulu.'],
     ['booking', 'Bagaimana jika kamar penuh?', 'Ubah tanggal menginap, jumlah kamar, atau pilih tipe kamar dan destinasi lain.'],
-    ['booking', 'Di mana saya melihat kode booking?', 'Buka Dashboard, pilih Riwayat Sewa, lalu klik Lihat Detail.'],
+    ['booking', 'Di mana saya melihat kode booking?', 'Buka Dashboard, pilih Riwayat Booking, lalu klik Lihat Detail.'],
     ['payment', 'Metode pembayaran apa yang tersedia?', 'Transfer bank, e-wallet, dan QRIS. Semuanya simulasi, tidak ada uang yang ditransfer.'],
     ['payment', 'Berapa batas waktu pembayaran?', 'Pembayaran harus diselesaikan dalam 60 menit. Lewat dari itu booking otomatis dibatalkan.'],
     ['cancel', 'Bagaimana cara membatalkan booking?', 'Buka menu Pengajuan Pembatalan di dashboard, pilih booking, isi alasan, lalu tunggu keputusan staff. Pembatalan hanya bisa diajukan sebelum tanggal menginap.'],

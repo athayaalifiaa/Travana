@@ -5,7 +5,6 @@ $staffMenu = [
     'transactions'  => ['Transaksi',      'staff/transactions.php'],
     'cancellations' => ['Pembatalan',     'staff/cancellations.php'],
     'handovers'     => ['Serah Terima',   'staff/handovers.php'],
-    'equipment'     => ['Kelola Alat',    'staff/equipment.php'],
     'rooms'         => ['Kelola Kamar',   'staff/rooms.php'],
     'articles'      => ['Kelola Artikel', 'staff/articles.php'],
 ];
@@ -14,7 +13,7 @@ $menus = [
     'user' => [
         'dashboard'    => ['Dashboard',            'user/dashboard.php'],
         'booking'      => ['Booking Saya',         'user/booking.php'],
-        'history'      => ['Riwayat Sewa',         'user/history.php'],
+        'history'      => ['Riwayat Booking',      'user/history.php'],
         'cancellation' => ['Pengajuan Pembatalan', 'user/cancellation.php'],
         'profile'      => ['Profil Saya',          'user/profile.php'],
     ],

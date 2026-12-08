@@ -2,7 +2,6 @@
 $menu = [
     'home'         => ['Home',      'public/index.php'],
     'destinations' => ['Destinasi', 'public/destinations.php'],
-    'equipment'    => ['Sewa Alat', 'public/equipment.php'],
     'articles'     => ['Artikel',   'public/articles.php'],
     'check'        => ['Cek Booking', 'public/check-booking.php'],
     'about'        => ['Tentang Kami', 'public/about.php'],

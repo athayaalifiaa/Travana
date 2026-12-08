@@ -37,7 +37,6 @@ $locations = $pdo->query(
 $reasons = [
     ['&#127957;', 'Lokasi Pilihan',   'Destinasi glamping di tengah alam.'],
     ['&#128197;', 'Booking Mudah',    'Pilih tanggal, cek ketersediaan, dan pesan.'],
-    ['&#127890;', 'Sewa Alat Lengkap','Tenda sampai peralatan memasak tersedia.'],
     ['&#128737;', 'Pilihan Asuransi', 'Perlindungan jika rencana menginap batal.'],
 ];
 
@@ -49,7 +48,7 @@ include __DIR__ . '/../includes/header.php';
 <section class="hero text-center" style="--hero-image: url('<?= url('assets/images/hero.jpg') ?>')">
     <div class="container">
         <h1>Find Your Next Adventure.</h1>
-        <p class="lead mb-4">Booking glamping dan sewa perlengkapan camping dalam satu tempat.</p>
+        <p class="lead mb-4">Booking glamping di tengah alam dengan mudah.</p>
         <a class="btn btn-sand btn-lg" href="<?= url('public/destinations.php') ?>">Jelajahi Destinasi</a>
     </div>
 </section>
@@ -125,7 +124,7 @@ include __DIR__ . '/../includes/header.php';
         <h2 class="mb-4">Kenapa Travana?</h2>
         <div class="row g-4">
             <?php foreach ($reasons as [$icon, $title, $text]): ?>
-            <div class="col-lg-3 col-sm-6">
+            <div class="col-md-4">
                 <div class="why-icon"><?= $icon ?></div>
                 <h5><?= $title ?></h5>
                 <p class="mb-0"><?= $text ?></p>

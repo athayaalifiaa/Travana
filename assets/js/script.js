@@ -52,7 +52,7 @@ document.addEventListener('click', function (event) {
 // Tampilkan atau sembunyikan password
 document.querySelectorAll('[data-show-password]').forEach((box) => {
     box.addEventListener('change', () => {
-        box.form.querySelectorAll('input[name^="password"]').forEach((input) => {
+        box.form.querySelectorAll('input[name*="password"]').forEach((input) => {
             input.type = box.checked ? 'text' : 'password';
         });
     });
@@ -90,4 +90,51 @@ document.querySelectorAll('[data-show-password]').forEach((box) => {
     form.addEventListener('change', update);
     tick();
     update();
+})();
+
+// Edit profil: pratinjau, hapus foto, dan batalkan perubahan
+(function () {
+    const form = document.getElementById('profileForm');
+    if (!form) return;
+
+    const input = document.getElementById('photo');
+    const preview = document.getElementById('photoPreview');
+    const empty = document.getElementById('photoEmpty');
+    const remove = document.getElementById('removePhoto');
+    const original = preview.getAttribute('src');
+
+    function show(src) {
+        if (src) preview.src = src;
+        preview.hidden = !src;
+        empty.hidden = !!src;
+    }
+
+    input.addEventListener('change', () => {
+        const file = input.files[0];
+        if (file && (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 2 * 1024 * 1024)) {
+            alert('Foto harus JPG, PNG, atau WEBP dengan ukuran maksimal 2 MB.');
+            input.value = '';
+        }
+        remove.value = '0';
+        show(input.files[0] ? URL.createObjectURL(input.files[0]) : original);
+    });
+
+    document.getElementById('deletePhoto').addEventListener('click', () => {
+        input.value = '';
+        remove.value = '1';
+        show('');
+    });
+
+    form.addEventListener('reset', () => {
+        remove.value = '0';
+        show(original);
+        form.querySelectorAll('input[name*="password"]').forEach((field) => { field.type = 'password'; });
+    });
+
+    form.addEventListener('submit', (event) => {
+        if (form.password.value !== form.password_confirm.value) {
+            event.preventDefault();
+            alert('Konfirmasi password baru tidak sama.');
+        }
+    });
 })();

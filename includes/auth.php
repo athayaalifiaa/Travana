@@ -1,4 +1,6 @@
 <?php
+date_default_timezone_set('Asia/Jakarta');
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 }
@@ -35,6 +37,9 @@ function dashboardUrl(): string
 function requireRole(string ...$roles): void
 {
     if (!isLoggedIn()) {
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+            $_SESSION['redirect'] = $_SERVER['REQUEST_URI'];
+        }
         header('Location: ' . url('public/login.php'));
         exit;
     }
@@ -63,4 +68,28 @@ function verifyCsrf(): void
         http_response_code(419);
         exit('Sesi formulir tidak valid. Muat ulang halaman.');
     }
+}
+
+// Pesan sekali tampil
+function flash(string $key, $value = null)
+{
+    if ($value !== null) {
+        $_SESSION['flash'][$key] = $value;
+        return null;
+    }
+    $stored = $_SESSION['flash'][$key] ?? null;
+    unset($_SESSION['flash'][$key]);
+    return $stored;
+}
+
+function redirect(string $path): void
+{
+    header('Location: ' . url($path));
+    exit;
+}
+
+function post(string $key): string
+{
+    $value = $_POST[$key] ?? '';
+    return is_string($value) ? trim($value) : '';
 }

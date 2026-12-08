@@ -85,3 +85,5 @@ a { color: var(--sage); }
     .gallery-main { height: 240px; }
     .gallery-side { height: 120px; }
 }
+
+.auth-card { max-width: 460px; }

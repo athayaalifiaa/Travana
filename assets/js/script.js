@@ -28,3 +28,23 @@ document.addEventListener('click', function (event) {
     form.addEventListener('input', update);
     update();
 })();
+
+// Halaman checkout: total mengikuti asuransi, dan wajib cek ulang jika jadwal diubah
+(function () {
+    const form = document.getElementById('orderForm');
+    const availability = document.getElementById('availability');
+    if (!form || !availability) return;
+
+    const rupiah = (n) => 'Rp' + n.toLocaleString('id-ID');
+    const total = document.getElementById('total');
+
+    function update() {
+        const fee = Number(form.insurance.selectedOptions[0].dataset.price);
+        document.getElementById('insuranceFee').textContent = rupiah(fee);
+        total.textContent = rupiah(Number(total.dataset.subtotal) + fee);
+    }
+
+    form.insurance.addEventListener('change', update);
+    availability.addEventListener('input', () => { form.hidden = true; });
+    update();
+})();

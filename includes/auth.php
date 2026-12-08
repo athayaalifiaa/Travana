@@ -10,7 +10,7 @@ function isAdminArea(): bool
     return in_array($folder, ['admin', 'staff'], true) || in_array($file, [
         'admin-login.php', 'admin-login-process.php', 'admin-logout.php',
         'user-process.php', 'booking-status.php', 'cancellation-decision.php', 'destination-process.php',
-        'article-process.php', 'handover-process.php', 'room-process.php', 'payment-verification.php',
+        'article-process.php', 'handover-process.php', 'room-process.php', 'payment-verification.php', 'booking-decision.php',
     ], true);
 }
 

@@ -164,7 +164,7 @@ include __DIR__ . '/../includes/header.php';
                     </div>
                 <?php endif; ?>
                 <button class="btn btn-travana w-100" type="submit" <?= $p['booking_status'] !== 'pending' ? 'disabled' : '' ?>
-                        data-confirm="Verifikasi pembayaran <?= e($code) ?>? Booking akan dikonfirmasi.">Verify Payment</button>
+                        data-confirm="Verifikasi pembayaran <?= e($code) ?>? Booking tetap perlu dikonfirmasi di Manage Bookings.">Verify Payment</button>
             </form>
         </section>
 

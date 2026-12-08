@@ -23,8 +23,8 @@ include __DIR__ . '/../includes/header.php';
             <?php
             $next = $b['status'] === 'pending' ? ['confirmed', 'Konfirmasi']
                   : ($b['status'] === 'confirmed' && $b['end_date'] <= date('Y-m-d') ? ['completed', 'Selesai'] : null);
-            if ($next && $next[0] === 'confirmed' && in_array($b['pay_status'], ['waiting', 'rejected'], true)): ?>
-                <span class="small">Menunggu verifikasi admin</span>
+            if ($next && $next[0] === 'confirmed' && $b['pay_status'] !== 'paid'): ?>
+                <span class="small">Menunggu pembayaran terverifikasi</span>
             <?php elseif ($next): ?>
                 <form method="post" action="<?= url('actions/booking-status.php') ?>">
                     <?= csrfField() ?>

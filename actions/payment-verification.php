@@ -50,11 +50,9 @@ if ($decision === 'verify') {
     }
     $pdo->prepare("UPDATE payments SET status = 'paid', verified_by = ?, verified_at = ?, reject_reason = NULL WHERE id = ?")
         ->execute([$admin, $now, $id]);
-    $pdo->prepare("UPDATE bookings SET status = 'confirmed' WHERE id = ? AND status = 'pending'")
-        ->execute([$payment['booking_id']]);
     logPayment($pdo, $id, 'verified', $mismatch ? 'Diverifikasi walau nominal berbeda dari tagihan' : 'Nominal sesuai tagihan', $admin);
     logAction($pdo, 'payment_verified', "$code ({$payment['booking_code']}) diverifikasi");
-    flash('success', "Pembayaran $code diverifikasi dan booking dikonfirmasi.");
+    flash('success', "Pembayaran $code diverifikasi. Konfirmasi booking dilakukan di Manage Bookings.");
 } else {
     $reason = post('reason');
     $length = preg_match_all('/./us', $reason); // jumlah karakter (UTF-8) tanpa butuh mbstring

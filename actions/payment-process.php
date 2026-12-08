@@ -88,5 +88,5 @@ logPayment($pdo, (int) $payment['id'], 'submitted', 'Bukti pembayaran dikirim vi
 $pdo->commit();
 
 deletePaymentProof($payment['proof_file']);
-flash('success', 'Bukti pembayaran terkirim. Booking akan dikonfirmasi setelah admin memverifikasi pembayaran.');
+flash('success', 'Bukti pembayaran terkirim. Admin akan memverifikasi pembayaran, lalu mengonfirmasi booking.');
 redirect('user/booking-detail.php?code=' . urlencode($code));

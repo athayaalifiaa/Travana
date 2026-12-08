@@ -52,10 +52,13 @@ $today = date('Y-m-d');
 $view  = $booking['status'] === 'confirmed' && $booking['end_date'] < $today ? 'completed' : $booking['status'];
 if ($view === 'pending' && $payment['status'] === 'waiting') {
     $view = 'verifying';
+} elseif ($view === 'pending' && $payment['status'] === 'paid') {
+    $view = 'awaiting';
 }
 $labels = [
     'pending'   => ['Menunggu pembayaran', 'warning text-dark'],
     'verifying' => ['Menunggu verifikasi', 'info text-dark'],
+    'awaiting'  => ['Menunggu konfirmasi', 'info text-dark'],
     'confirmed' => ['Dikonfirmasi',        'success'],
     'completed' => ['Selesai',             'secondary'],
     'cancelled' => ['Dibatalkan',          'danger'],
@@ -86,6 +89,9 @@ include __DIR__ . '/../includes/header.php';
         <span class="badge bg-<?= $labels[$view][1] ?>"><?= $labels[$view][0] ?></span>
     </div>
 </section>
+<?php if ($booking['status'] === 'cancelled' && $booking['reject_reason']): ?>
+<div class="alert alert-danger">Reservasi ditolak admin. Alasan: <?= e($booking['reject_reason']) ?></div>
+<?php endif; ?>
 <?php if ($damage): ?>
 <div class="alert alert-danger">
     Staff mencatat barang <strong><?= $damage['item_condition'] === 'lost' ? 'hilang' : 'rusak' ?></strong>.

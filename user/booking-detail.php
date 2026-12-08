@@ -7,22 +7,56 @@ $stmt = $pdo->prepare('SELECT * FROM bookings WHERE booking_code = ? AND user_id
 $stmt->execute([query('code'), $_SESSION['user_id']]);
 $booking = $stmt->fetch();
 if (!$booking) {
-    redirect('public/index.php');
+    redirect('user/history.php');
 }
 
-$pageTitle = 'Booking Berhasil';
+$stmt = $pdo->prepare(
+    "SELECT d.name AS destination, rt.name AS room, r.room_number
+     FROM booking_details bd
+     JOIN rooms r ON r.id = bd.item_id
+     JOIN room_types rt ON rt.id = r.room_type_id
+     JOIN destinations d ON d.id = rt.destination_id
+     WHERE bd.booking_id = ? AND bd.item_type = 'room'"
+);
+$stmt->execute([$booking['id']]);
+$items = $stmt->fetchAll();
+
+$stmt = $pdo->prepare('SELECT checklist FROM handovers WHERE booking_id = ? ORDER BY id LIMIT 1');
+$stmt->execute([$booking['id']]);
+$checklist = array_map('trim', explode(',', $stmt->fetchColumn() ?: 'Kunci tenda, Kasur, Selimut, Lampu'));
+
+$hash = hash('sha256', $booking['booking_code']);
+
+$pageTitle = 'Detail Booking'; $activePage = 'history'; $layout = 'dashboard';
 include __DIR__ . '/../includes/header.php';
 ?>
-<div class="container section">
-    <div class="card p-4 mx-auto auth-card">
-        <h2>Booking Berhasil</h2>
-        <p class="h5"><?= e($booking['booking_code']) ?></p>
-        <p class="mb-1">Pemesan: <?= e($booking['guest_name']) ?></p>
-        <p class="mb-1">Tanggal: <?= date('d/m/Y', strtotime($booking['start_date'])) ?> &ndash; <?= date('d/m/Y', strtotime($booking['end_date'])) ?></p>
-        <p class="mb-1">Pengunjung: <?= (int) $booking['guests'] ?> orang</p>
-        <p class="mb-1">Total: <strong><?= rupiah($booking['total_price']) ?></strong></p>
-        <p>Status: <span class="badge bg-warning text-dark"><?= e($booking['status']) ?></span></p>
-        <a class="btn btn-travana" href="<?= url('public/index.php') ?>">Kembali ke Home</a>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card p-4">
+            <h4><?= e($booking['booking_code']) ?></h4>
+            <p><?= statusBadge($booking['status']) ?></p>
+            <?php foreach ($items as $item): ?>
+                <p class="mb-1"><?= e($item['destination']) ?> &middot; <?= e($item['room']) ?> (<?= e($item['room_number']) ?>)</p>
+            <?php endforeach; ?>
+            <p class="mb-1">Pemesan: <?= e($booking['guest_name'] ?: $_SESSION['name']) ?></p>
+            <p class="mb-1">Dipesan: <?= tanggal($booking['created_at']) ?></p>
+            <p class="mb-1">Menginap: <?= tanggal($booking['start_date']) ?> - <?= tanggal($booking['end_date']) ?></p>
+            <p class="mb-3">Total: <strong><?= rupiah($booking['total_price']) ?></strong></p>
+            <h5>Checklist serah terima</h5>
+            <?php foreach ($checklist as $i => $item): ?>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="c<?= $i ?>"><label class="form-check-label" for="c<?= $i ?>"><?= e($item) ?></label></div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card p-4 text-center">
+            <div class="qr-dummy mx-auto" aria-hidden="true">
+                <?php for ($i = 0; $i < 144; $i++): ?>
+                    <span class="<?= hexdec($hash[$i % 64]) + $i % 3 > 8 ? 'on' : '' ?>"></span>
+                <?php endfor; ?>
+            </div>
+            <p class="small mt-2 mb-0">QR dummy</p>
+        </div>
     </div>
 </div>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

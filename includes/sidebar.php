@@ -35,6 +35,7 @@ $menus = [
         <p class="small opacity-75 mb-3"><?= e($_SESSION['name'] ?? '') ?> &middot; <?= e(ucfirst($role)) ?></p>
         <nav class="nav flex-column">
             <?php foreach ($menus[$role] as $key => [$label, $path]): ?>
+            <?php if (!is_file(__DIR__ . '/../' . $path)) continue; ?>
             <a class="nav-link <?= $activePage === $key ? 'active' : '' ?>" href="<?= url($path) ?>"><?= $label ?></a>
             <?php endforeach; ?>
         </nav>

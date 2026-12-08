@@ -21,10 +21,13 @@ $menu = [
                 <?php endforeach; ?>
                 <li class="nav-item">
                     <?php if (isLoggedIn()): ?>
+                        <div class="d-flex gap-2">
+                        <a class="btn btn-sand" href="<?= dashboardUrl() ?>">Dashboard</a>
                         <form method="post" action="<?= url('actions/logout.php') ?>">
                             <?= csrfField() ?>
-                            <button class="btn btn-sand" type="submit">Logout</button>
+                            <button class="btn btn-outline-light" type="submit">Logout</button>
                         </form>
+                        </div>
                     <?php else: ?>
                         <a class="btn btn-sand" href="<?= url('public/login.php') ?>">Login</a>
                     <?php endif; ?>

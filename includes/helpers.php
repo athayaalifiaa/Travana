@@ -55,3 +55,52 @@ function destinationCard(array $d): void
     </div>
     <?php
 }
+
+function statusBadge(string $status): string
+{
+    $colors = [
+        'pending' => 'warning text-dark', 'confirmed' => 'success', 'completed' => 'secondary',
+        'cancelled' => 'danger', 'approved' => 'success', 'rejected' => 'danger',
+        'active' => 'success', 'inactive' => 'secondary',
+    ];
+    return '<span class="badge bg-' . ($colors[$status] ?? 'secondary') . '">' . e($status) . '</span>';
+}
+
+function tanggal(string $date): string
+{
+    return date('d/m/Y', strtotime($date));
+}
+
+function bookingTable(array $bookings): void
+{
+    if (!$bookings) {
+        echo '<div class="alert alert-light">Belum ada booking.</div>';
+        return;
+    }
+    echo '<div class="card"><div class="table-responsive"><table class="table align-middle mb-0">'
+       . '<thead><tr><th>Kode</th><th>Tanggal</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>';
+    foreach ($bookings as $b) {
+        echo '<tr><td>' . e($b['booking_code']) . '</td>'
+           . '<td>' . tanggal($b['start_date']) . ' - ' . tanggal($b['end_date']) . '</td>'
+           . '<td>' . rupiah($b['total_price']) . '</td>'
+           . '<td>' . statusBadge($b['status']) . '</td>'
+           . '<td><a href="' . url('user/booking-detail.php?code=' . urlencode($b['booking_code'])) . '">Detail</a></td></tr>';
+    }
+    echo '</tbody></table></div></div>';
+}
+
+function statCards(array $stats): void
+{
+    echo '<div class="row g-3 mb-4">';
+    foreach ($stats as $label => $value) {
+        echo '<div class="col-sm-6 col-xl-3"><div class="card p-3 h-100"><span class="small">' . e($label)
+           . '</span><span class="h3 mb-0">' . e((string) $value) . '</span></div></div>';
+    }
+    echo '</div>';
+}
+
+function logAction(PDO $pdo, string $action, string $description): void
+{
+    $pdo->prepare('INSERT INTO staff_logs (staff_id, action, description) VALUES (?, ?, ?)')
+        ->execute([$_SESSION['user_id'], $action, $description]);
+}

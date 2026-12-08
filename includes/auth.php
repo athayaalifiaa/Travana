@@ -30,7 +30,7 @@ function isLoggedIn(): bool
 function dashboardUrl(): string
 {
     $role = $_SESSION['role'] ?? 'user';
-    return url($role . '/dashboard.php');
+    return url($role === 'staff' ? 'staff/transactions.php' : $role . '/dashboard.php');
 }
 
 // Contoh: requireRole('staff', 'admin');
@@ -42,6 +42,20 @@ function requireRole(string ...$roles): void
         }
         header('Location: ' . url('public/login.php'));
         exit;
+    }
+    // Akun yang dinonaktifkan atau diubah rolenya langsung mengikuti data terbaru
+    global $pdo;
+    if ($pdo) {
+        $stmt = $pdo->prepare("SELECT name, role FROM users WHERE id = ? AND status = 'active'");
+        $stmt->execute([$_SESSION['user_id']]);
+        $current = $stmt->fetch();
+        if (!$current) {
+            $_SESSION = [];
+            header('Location: ' . url('public/login.php'));
+            exit;
+        }
+        $_SESSION['name'] = $current['name'];
+        $_SESSION['role'] = $current['role'];
     }
     if (!in_array($_SESSION['role'], $roles, true)) {
         http_response_code(403);

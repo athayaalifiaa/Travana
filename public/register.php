@@ -20,7 +20,13 @@ include __DIR__ . '/../includes/header.php';
         <label class="form-label" for="phone">No. HP</label>
         <input class="form-control mb-3" type="tel" id="phone" name="phone" maxlength="20" value="<?= e($old['phone'] ?? '') ?>" required>
         <label class="form-label" for="password">Password (minimal 8 karakter)</label>
-        <input class="form-control mb-3" type="password" id="password" name="password" minlength="8" required>
+        <input class="form-control mb-3" type="password" id="password" name="password" minlength="8" autocomplete="new-password" required>
+        <label class="form-label" for="password_confirm">Ulangi password</label>
+        <input class="form-control mb-2" type="password" id="password_confirm" name="password_confirm" minlength="8" autocomplete="new-password" required>
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="show" data-show-password>
+            <label class="form-check-label" for="show">Tampilkan password</label>
+        </div>
         <button class="btn btn-travana mb-3" type="submit">Daftar</button>
         <p class="mb-0 text-center">Sudah punya akun? <a href="<?= url('public/login.php') ?>">Login</a></p>
     </form>

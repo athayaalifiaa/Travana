@@ -48,3 +48,12 @@ document.addEventListener('click', function (event) {
     availability.addEventListener('input', () => { form.hidden = true; });
     update();
 })();
+
+// Tampilkan atau sembunyikan password
+document.querySelectorAll('[data-show-password]').forEach((box) => {
+    box.addEventListener('change', () => {
+        box.form.querySelectorAll('input[name^="password"]').forEach((input) => {
+            input.type = box.checked ? 'text' : 'password';
+        });
+    });
+});

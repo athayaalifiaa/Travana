@@ -15,9 +15,13 @@ include __DIR__ . '/../includes/header.php';
         <?php if ($success): ?><div class="alert alert-success"><?= e($success) ?></div><?php endif; ?>
         <?= csrfField() ?>
         <label class="form-label" for="email">Email</label>
-        <input class="form-control mb-3" type="email" id="email" name="email" required>
+        <input class="form-control mb-3" type="email" id="email" name="email" value="<?= e(flash('email')) ?>" autocomplete="email" required>
         <label class="form-label" for="password">Password</label>
-        <input class="form-control mb-3" type="password" id="password" name="password" required>
+        <input class="form-control mb-2" type="password" id="password" name="password" autocomplete="current-password" required>
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="show" data-show-password>
+            <label class="form-check-label" for="show">Tampilkan password</label>
+        </div>
         <button class="btn btn-travana mb-3" type="submit">Masuk</button>
         <p class="mb-0 text-center">Belum punya akun? <a href="<?= url('public/register.php') ?>">Daftar</a></p>
     </form>

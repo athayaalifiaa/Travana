@@ -45,3 +45,13 @@ function availableRooms(PDO $pdo, int $roomTypeId, string $checkin, string $chec
     $stmt->execute([$roomTypeId, $checkout, $checkin]);
     return $stmt->fetchAll(PDO::FETCH_COLUMN);
 }
+
+// Aturan refund: asuransi > 3 hari = 100%, <= 3 hari = 50%, tanpa asuransi = 0
+function refundAmount(array $booking, bool $paid, string $requestDate): float
+{
+    if (!$paid || empty($booking['insurance_id'])) {
+        return 0;
+    }
+    $days = (int) (new DateTime($requestDate))->diff(new DateTime($booking['start_date']))->format('%r%a');
+    return (float) $booking['total_price'] * ($days > 3 ? 1 : 0.5);
+}

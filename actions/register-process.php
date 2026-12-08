@@ -21,6 +21,8 @@ if ($name === '' || strlen($name) > 100) {
     $error = 'No. HP tidak valid.';
 } elseif (strlen($password) < 8) {
     $error = 'Password minimal 8 karakter.';
+} elseif ($password !== (string) ($_POST['password_confirm'] ?? '')) {
+    $error = 'Konfirmasi password tidak sama.';
 } else {
     $stmt = $pdo->prepare('SELECT 1 FROM users WHERE email = ?');
     $stmt->execute([$email]);

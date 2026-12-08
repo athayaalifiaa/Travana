@@ -22,6 +22,8 @@ $layout     = $layout     ?? 'public';
     <main class="dashboard-content">
         <button class="btn btn-travana d-lg-none mb-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar">&#9776; Menu</button>
         <h1 class="h3 mb-4"><?= e($pageTitle) ?></h1>
+        <?php if ($message = flash('success')): ?><div class="alert alert-success"><?= e($message) ?></div><?php endif; ?>
+        <?php if ($message = flash('error')): ?><div class="alert alert-danger"><?= e($message) ?></div><?php endif; ?>
 <?php else: ?>
 <?php include __DIR__ . '/navbar.php'; ?>
 <main>

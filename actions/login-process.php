@@ -13,6 +13,7 @@ $user = $stmt->fetch();
 
 if (!$user || !password_verify((string) ($_POST['password'] ?? ''), $user['password'])) {
     flash('error', 'Email atau password salah.');
+    flash('email', post('email'));
     redirect('public/login.php');
 }
 
@@ -27,4 +28,5 @@ if (strpos($target, BASE_URL . '/') === 0 && strpos($target, '//') !== 0) {
     header('Location: ' . $target);
     exit;
 }
-redirect('public/index.php');
+header('Location: ' . dashboardUrl());
+exit;

@@ -80,7 +80,7 @@ include __DIR__ . '/../includes/header.php';
                 <img class="card-photo" src="<?= imageUrl($room['image']) ?>" alt="<?= e($room['destination']) ?>">
                 <div class="card-body">
                     <h4><?= e($room['destination']) ?></h4>
-                    <p class="mb-1">&#128205; <?= e($room['location']) ?></p>
+                    <p class="mb-1"><?= uiGlyph('pin') ?> <?= e($room['location']) ?></p>
                     <p class="mb-0">Tipe glamping: <strong><?= e($room['room']) ?></strong> (<?= $qty ?> kamar)</p>
                 </div>
             </section>

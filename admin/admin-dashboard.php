@@ -63,13 +63,14 @@ $popular = $pdo->query(
      GROUP BY d.id, d.name ORDER BY total DESC, d.name LIMIT 5"
 )->fetchAll(PDO::FETCH_KEY_PAIR);
 
-$equipmentUsage = $pdo->query(
-    "SELECT e.name, SUM(bd.quantity) AS total
+$roomUsage = $pdo->query(
+    "SELECT rt.name, SUM(bd.quantity) AS total
      FROM booking_details bd
      JOIN bookings b ON b.id = bd.booking_id AND b.status <> 'cancelled'
-     JOIN equipment e ON e.id = bd.item_id
-     WHERE bd.item_type = 'equipment'
-     GROUP BY e.id, e.name ORDER BY total DESC, e.name LIMIT 5"
+     JOIN rooms r ON r.id = bd.item_id
+     JOIN room_types rt ON rt.id = r.room_type_id
+     WHERE bd.item_type = 'room'
+     GROUP BY rt.id, rt.name ORDER BY total DESC, rt.name LIMIT 5"
 )->fetchAll(PDO::FETCH_KEY_PAIR);
 
 // ===== Booking terbaru =====
@@ -102,7 +103,7 @@ include __DIR__ . '/../includes/header.php';
         <div class="d-flex align-items-center gap-3">
             <div class="dropdown">
                 <button class="btn btn-sand position-relative" type="button" data-bs-toggle="dropdown" aria-label="Notifikasi">
-                    &#128276;
+                    <?= uiGlyph('bell') ?>
                     <?php if ($notifications): ?>
                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"><?= count($notifications) ?></span>
                     <?php endif; ?>
@@ -147,7 +148,7 @@ include __DIR__ . '/../includes/header.php';
             <canvas id="bookingChart" aria-label="Grafik booking dan pembatalan per bulan" role="img"></canvas>
         </section>
     </div>
-    <!-- F. Popular destinations & equipment usage -->
+    <!-- F. Popular destinations & room usage -->
     <div class="col-xl-4">
         <section class="card p-3 h-100">
             <h5>Popular Destinations</h5>
@@ -159,14 +160,14 @@ include __DIR__ . '/../includes/header.php';
             <?php endforeach; ?>
             <?php if (!$popular): ?><p class="small mb-3">Belum ada booking glamping.</p><?php endif; ?>
 
-            <h5 class="mt-2">Pemakaian Alat</h5>
-            <?php foreach ($equipmentUsage as $name => $total): ?>
-                <div class="d-flex justify-content-between small"><span><?= e($name) ?></span><span><?= (int) $total ?> unit</span></div>
+            <h5 class="mt-2">Pemakaian Kamar</h5>
+            <?php foreach ($roomUsage as $name => $total): ?>
+                <div class="d-flex justify-content-between small"><span><?= e($name) ?></span><span><?= (int) $total ?> kamar</span></div>
                 <div class="progress mb-3" style="height: 8px">
-                    <div class="progress-bar bar-sage" style="width: <?= round($total / max($equipmentUsage) * 100) ?>%"></div>
+                    <div class="progress-bar bar-sage" style="width: <?= round($total / max($roomUsage) * 100) ?>%"></div>
                 </div>
             <?php endforeach; ?>
-            <?php if (!$equipmentUsage): ?><p class="small mb-0">Belum ada penyewaan alat.</p><?php endif; ?>
+            <?php if (!$roomUsage): ?><p class="small mb-0">Belum ada pemakaian kamar.</p><?php endif; ?>
         </section>
     </div>
 </div>

@@ -33,7 +33,6 @@ statCards([
     <a class="btn btn-travana" href="transactions.php">Transaksi</a>
     <a class="btn btn-travana" href="handovers.php">Serah Terima</a>
     <a class="btn btn-travana" href="cancellations.php">Pembatalan</a>
-    <a class="btn btn-travana" href="equipment.php">Kelola Alat</a>
     <a class="btn btn-travana" href="rooms.php">Kelola Kamar</a>
     <a class="btn btn-travana" href="articles.php">Kelola Artikel</a>
     <form method="post" action="<?= url('actions/admin-logout.php') ?>" class="ms-auto m-0">
@@ -45,7 +44,6 @@ statCards([
     <span class="small">Unduh spreadsheet:</span>
     <?= exportLink('staff/export.php', 'bookings') ?>
     <?= exportLink('staff/export.php', 'handovers') ?>
-    <?= exportLink('staff/export.php', 'equipment') ?>
 </div>
 <h4>Transaksi terbaru</h4>
 <div class="card"><div class="table-responsive"><table class="table mb-0">

@@ -11,7 +11,10 @@ $menu = [
 ?>
 <nav class="navbar navbar-expand-xl navbar-dark navbar-travana sticky-top">
     <div class="container">
-        <a class="navbar-brand brand" href="<?= url('public/index.php') ?>">travana.</a>
+        <a class="navbar-brand brand brand-with-logo" href="<?= url('public/index.php') ?>">
+            <img class="brand-logo" src="<?= url('assets/images/logo-mark.png') ?>" width="46" height="46" alt="">
+            <img class="brand-wordmark" src="<?= url('assets/images/wordmark-light.png') ?>" height="26" alt="Travana">
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Buka menu">
             <span class="navbar-toggler-icon"></span>
         </button>

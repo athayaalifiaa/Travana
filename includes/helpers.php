@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/icons.php';
 
 function rupiah($amount): string
 {
@@ -75,7 +76,7 @@ function destinationCard(array $d): void
         <img class="card-photo" src="<?= imageUrl($d['image']) ?>" alt="<?= e($d['name']) ?>">
         <div class="card-body d-flex flex-column">
             <h5><?= e($d['name']) ?></h5>
-            <p class="small mb-2">&#128205; <?= e($d['location']) ?></p>
+            <p class="small mb-2"><?= uiGlyph('pin') ?> <?= e($d['location']) ?></p>
             <div class="mb-3">
                 <?php foreach ($facilities as $f): ?>
                     <span class="badge badge-facility"><?= e($f) ?></span>
@@ -213,5 +214,5 @@ function exportLink(string $script, string $report, array $filters = []): string
         fn($v) => $v !== '' && $v !== null && $v !== 'all'
     );
     return '<a class="btn btn-sm btn-outline-travana text-nowrap" href="' . e(url($script . '?' . http_build_query($params)))
-         . '">&#128196; Export Excel</a>';
+         . '">' . uiGlyph('download') . ' Export Excel</a>';
 }

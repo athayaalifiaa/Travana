@@ -1,4 +1,5 @@
 <?php if (($layout ?? 'public') === 'dashboard'): ?>
+        <footer class="dash-footer">&copy; <?= date('Y') ?> Travana &middot; Explore &middot; Stay &middot; Enjoy</footer>
     </main>
 </div>
 <?php else: ?>
@@ -7,7 +8,10 @@
     <div class="container">
         <div class="row gy-4">
             <div class="col-md-4">
-                <div class="brand mb-2">travana.</div>
+                <div class="brand brand-with-logo mb-2">
+                    <img class="brand-logo" src="<?= url('assets/images/logo-mark.png') ?>" width="46" height="46" alt="">
+                    <img class="brand-wordmark" src="<?= url('assets/images/wordmark-light.png') ?>" height="26" alt="Travana">
+                </div>
                 <p class="mb-0">Explore &middot; Stay &middot; Enjoy</p>
             </div>
             <div class="col-md-4" id="tentang">
@@ -29,5 +33,6 @@
 <?php endif; ?>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="<?= url('assets/js/script.js') ?>"></script>
+<script src="<?= url('assets/js/motion.js') ?>"></script>
 </body>
 </html>

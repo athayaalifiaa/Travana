@@ -5,7 +5,6 @@ $staffMenu = [
     'transactions'  => ['Transaksi',      'staff/transactions.php'],
     'cancellations' => ['Pembatalan',     'staff/cancellations.php'],
     'handovers'     => ['Serah Terima',   'staff/handovers.php'],
-    'equipment'     => ['Kelola Alat',    'staff/equipment.php'],
     'rooms'         => ['Kelola Kamar',   'staff/rooms.php'],
     'articles'      => ['Kelola Artikel', 'staff/articles.php'],
 ];
@@ -38,7 +37,10 @@ $menus = [
 <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar">
     <div class="sidebar-inner">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <a class="brand" href="<?= url('public/index.php') ?>">travana.</a>
+            <a class="brand brand-with-logo" href="<?= url('public/index.php') ?>">
+                <img class="brand-logo" src="<?= url('assets/images/logo-mark.png') ?>" width="44" height="44" alt="">
+                <img class="brand-wordmark" src="<?= url('assets/images/wordmark-light.png') ?>" height="24" alt="Travana">
+            </a>
             <button class="btn-close btn-close-white d-lg-none" type="button" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup"></button>
         </div>
         <p class="small opacity-75 mb-3"><?= e($_SESSION['name'] ?? '') ?> &middot; <?= e(ucfirst($role)) ?></p>

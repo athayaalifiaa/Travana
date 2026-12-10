@@ -7,16 +7,22 @@ $missions = [
     'Mengajak pengguna menikmati alam secara bertanggung jawab.',
 ];
 $reasons = [
-    ['&#127957;', 'Destinasi Alam',    'Pilihan glamping di hutan pinus, danau, gunung, dan pantai.'],
-    ['&#128197;', 'Booking Mudah',     'Cek ketersediaan kamar sesuai tanggal sebelum memesan.'],
-    ['&#128176;', 'Harga Transparan',  'Rincian biaya ditampilkan sebelum konfirmasi.'],
-    ['&#128737;', 'Pilihan Asuransi',  'Perlindungan jika rencana menginap berubah.'],
+    [uiIcon('tent'),     'Destinasi Alam',    'Pilihan glamping di hutan pinus, danau, gunung, dan pantai.'],
+    [uiIcon('calendar'), 'Booking Mudah',     'Cek ketersediaan kamar sesuai tanggal sebelum memesan.'],
+    [uiIcon('receipt'),  'Harga Transparan',  'Rincian biaya ditampilkan sebelum konfirmasi.'],
+    [uiIcon('shield'),   'Pilihan Asuransi',  'Perlindungan jika rencana menginap berubah.'],
 ];
 $values = [
-    'Peduli Alam' => 'Menjaga kebersihan dan kelestarian tempat yang dikunjungi.',
-    'Kenyamanan'  => 'Menikmati alam tanpa repot menyiapkan semuanya sendiri.',
-    'Kejujuran'   => 'Menyampaikan informasi dan kebijakan apa adanya.',
-    'Kebersamaan' => 'Menciptakan momen hangat bersama keluarga dan teman.',
+    'Peduli Alam' => ['leaf',  'Menjaga kebersihan dan kelestarian tempat yang dikunjungi.'],
+    'Kenyamanan'  => ['home',  'Menikmati alam tanpa repot menyiapkan semuanya sendiri.'],
+    'Kejujuran'   => ['eye',   'Menyampaikan informasi dan kebijakan apa adanya.'],
+    'Kebersamaan' => ['users', 'Menciptakan momen hangat bersama keluarga dan teman.'],
+];
+
+$gallery = [
+    ['dome-sungai.jpg', 'Dome di tepi sungai kecil'],
+    ['tenda-bukit.jpg', 'Tenda dan dek menghadap perbukitan'],
+    ['dek-pinus.jpg',   'Dek kayu di antara pinus'],
 ];
 
 $pageTitle  = 'Tentang Kami';
@@ -81,6 +87,21 @@ include __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
+<!-- Galeri suasana -->
+<section class="container section">
+    <h2 class="text-center mb-4">Sekilas Suasana</h2>
+    <div class="row g-3">
+        <?php foreach ($gallery as [$file, $caption]): ?>
+        <div class="col-md-4">
+            <figure class="gallery-tile">
+                <img src="<?= imageUrl($file) ?>" alt="<?= $caption ?>" loading="lazy">
+                <figcaption><?= $caption ?></figcaption>
+            </figure>
+        </div>
+        <?php endforeach; ?>
+    </div>
+</section>
+
 <!-- 5. Why Choose Travana -->
 <section class="bg-white">
     <div class="container section text-center">
@@ -101,9 +122,10 @@ include __DIR__ . '/../includes/header.php';
 <section class="container section">
     <h2 class="text-center mb-4">Nilai Kami</h2>
     <div class="row g-4">
-        <?php foreach ($values as $title => $text): ?>
+        <?php foreach ($values as $title => [$icon, $text]): ?>
         <div class="col-lg-3 col-sm-6">
             <div class="card value-card p-4 h-100">
+                <div class="mb-3"><?= uiIcon($icon, 48) ?></div>
                 <h5><?= $title ?></h5>
                 <p class="mb-0"><?= $text ?></p>
             </div>

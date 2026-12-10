@@ -105,7 +105,7 @@ $activePage = 'destinations';
 include __DIR__ . '/../includes/header.php';
 ?>
 <!-- Header -->
-<section class="page-header text-center">
+<section class="page-header text-center" style="--header-image: url('<?= imageUrl('dek-pinus.jpg') ?>')">
     <div class="container">
         <h1>Destinasi Glamping</h1>
         <p class="mb-0">Temukan tempat menginap di alam yang sesuai dengan rencanamu.</p>

@@ -18,7 +18,7 @@ $pageTitle  = 'Artikel';
 $activePage = 'articles';
 include __DIR__ . '/../includes/header.php';
 ?>
-<section class="page-header">
+<section class="page-header" style="--header-image: url('<?= imageUrl('tenda-bukit.jpg') ?>')">
     <div class="container">
         <h1>Artikel</h1>
         <p class="mb-0">Tips dan panduan camping dan glamping.</p>

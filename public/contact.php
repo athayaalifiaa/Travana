@@ -10,10 +10,10 @@ $old     = (flash('old') ?? []) + [
 
 // Semua data berikut masih dummy
 $contacts = [
-    ['&#9993;',   'Email',              'halo@travana.test'],
-    ['&#128222;', 'Telepon / WhatsApp', '0812-0000-0000'],
-    ['&#127970;', 'Alamat Kantor',      'Belum tersedia'],
-    ['&#128339;', 'Jam Operasional',    'Senin - Sabtu, 08.00 - 17.00 WIB'],
+    [uiIcon('mail'),     'Email',              'halo@travana.test'],
+    [uiIcon('phone'),    'Telepon / WhatsApp', '0812-0000-0000'],
+    [uiIcon('building'), 'Alamat Kantor',      'Belum tersedia'],
+    [uiIcon('clock'),    'Jam Operasional',    'Senin - Sabtu, 08.00 - 17.00 WIB'],
 ];
 
 $pageTitle  = 'Kontak';
@@ -92,7 +92,7 @@ include __DIR__ . '/../includes/header.php';
 <section class="container section">
     <h2>Our Location</h2>
     <p>Alamat kantor Travana belum tersedia.</p>
-    <div class="map-placeholder">&#128506; Area peta (placeholder)</div>
+    <div class="map-placeholder"><?= uiGlyph('map') ?> Area peta (placeholder)</div>
 </section>
 
 <!-- 5. CTA -->

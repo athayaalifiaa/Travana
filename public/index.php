@@ -35,9 +35,9 @@ $locations = $pdo->query(
 )->fetchAll();
 
 $reasons = [
-    ['&#127957;', 'Lokasi Pilihan',   'Destinasi glamping di tengah alam.'],
-    ['&#128197;', 'Booking Mudah',    'Pilih tanggal, cek ketersediaan, dan pesan.'],
-    ['&#128737;', 'Pilihan Asuransi', 'Perlindungan jika rencana menginap batal.'],
+    ['<svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#253F35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#D7C9A9" stroke="none"/><path d="M12 46 32 18l20 28zM32 31l-8 15M32 31l8 15M9 46h46"/></svg>', 'Lokasi Pilihan',   'Destinasi glamping di tengah alam.'],
+    ['<svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#253F35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#D7C9A9" stroke="none"/><circle cx="32" cy="32" r="18"/><path d="m40 24-5 11-11 5 5-11zM32 14v4M32 46v4"/></svg>', 'Booking Mudah',    'Pilih tanggal, cek ketersediaan, dan pesan.'],
+    ['<svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#253F35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#D7C9A9" stroke="none"/><path d="M26 20a6 6 0 0 1 12 0M23 22h18M25 22l-3 22h20l-3-22M20 48h24M32 29c-5 6-3 10 0 10s5-4 0-10z"/></svg>', 'Pilihan Asuransi', 'Perlindungan jika rencana menginap batal.'],
 ];
 
 $pageTitle  = 'Home';
@@ -94,6 +94,8 @@ include __DIR__ . '/../includes/header.php';
         <?php endforeach; ?>
     </div>
 </section>
+
+<?php include __DIR__ . '/../includes/home-story.php'; ?>
 
 <!-- 4. Featured Glamping -->
 <section class="bg-white">

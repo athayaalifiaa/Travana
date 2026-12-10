@@ -80,7 +80,7 @@ include __DIR__ . '/../includes/header.php';
     <!-- 2. Header -->
     <h1 class="mb-1"><?= e($destination['name']) ?></h1>
     <p class="mb-3">
-        &#128205; <?= e($destination['location']) ?>
+        <?= uiGlyph('pin') ?> <?= e($destination['location']) ?>
         <?php if (!empty($destination['rating'])): ?>
             &middot; <span class="rating">&#9733;</span> <?= e((string) $destination['rating']) ?> / 5
         <?php endif; ?>

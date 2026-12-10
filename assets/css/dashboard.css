@@ -1,0 +1,130 @@
+/* Travana - tema dashboard (User, Staff, Admin).
+   Satu gaya dengan halaman publik: hijau hutan + pasir, kartu bersih, gerakan halus. */
+:root { --ease: cubic-bezier(.22, 1, .36, 1); }
+
+/* Latar foto tetap, sama seperti halaman publik (var --dash-bg diisi dari includes/header.php) */
+html { background: #E4E8D8; }
+body.layout-dashboard { background: transparent !important; background-image: none !important; }
+body.layout-dashboard::before {
+    content: ''; position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(rgba(238, 240, 228, .35), rgba(238, 240, 228, .62)), var(--dash-bg) center / cover no-repeat;
+}
+
+/* Banner judul halaman: foto + lapisan hijau, judul kapital (sama dengan .page-header publik) */
+.dash-banner {
+    position: relative; overflow: hidden; isolation: isolate; color: #fff;
+    padding: 2.6rem 1.75rem; margin-bottom: 1.75rem; border-radius: 1.25rem;
+    background: linear-gradient(rgba(25, 45, 37, .72), rgba(25, 45, 37, .46)), var(--dash-banner) center 60% / cover no-repeat;
+    box-shadow: 0 14px 34px rgba(20, 35, 29, .2);
+}
+.dash-banner-role {
+    display: inline-block; margin-bottom: .7rem; padding: .25rem .85rem; border-radius: 50rem;
+    background: rgba(215, 201, 169, .92); color: var(--forest); font-size: .72rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+}
+.dash-banner h1 {
+    color: #fff; margin: 0 0 .35rem; text-transform: uppercase; letter-spacing: .14em;
+    font-size: clamp(1.4rem, 3.4vw, 2.1rem); text-shadow: 0 2px 14px rgba(0, 0, 0, .4);
+}
+.dash-banner p { margin: 0; color: rgba(255, 255, 255, .92); font-size: .95rem; }
+.dash-footer { margin-top: 2.5rem; padding: 1rem; text-align: center; font-size: .8rem; color: #fff; border-radius: 1rem; background: rgba(37, 63, 53, .82); }
+
+/* ===== Sidebar ===== */
+.layout-dashboard .sidebar {
+    background: linear-gradient(180deg, rgba(36, 63, 53, .96) 0%, rgba(27, 47, 39, .97) 100%) !important;
+    box-shadow: 6px 0 28px rgba(20, 35, 29, .14);
+}
+@media (min-width: 992px) {
+    .layout-dashboard .sidebar { position: sticky !important; top: 0; align-self: flex-start; height: 100vh; overflow-y: auto; }
+}
+.layout-dashboard .sidebar-inner { padding: 1.5rem 1.15rem; }
+.brand-with-logo { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.brand-logo { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(215, 201, 169, .55); transition: transform .8s var(--ease), box-shadow .5s; }
+.brand-with-logo:hover .brand-logo { transform: rotate(-8deg) scale(1.08); box-shadow: 0 0 0 3px var(--sand); }
+.brand-wordmark { height: 24px; width: auto; display: block; }
+.layout-dashboard .sidebar-inner > p {
+    opacity: 1 !important; margin-bottom: 1.1rem !important; padding: .5rem .8rem;
+    background: rgba(255, 255, 255, .07); border-radius: .75rem; color: var(--sand);
+}
+.layout-dashboard .sidebar .nav-link {
+    position: relative; padding: .6rem .9rem; margin-bottom: .15rem; border-radius: .75rem;
+    color: rgba(244, 241, 232, .82); font-size: .93rem;
+    transition: background-color .3s, color .3s, transform .4s var(--ease);
+}
+.layout-dashboard .sidebar .nav-link:hover { background: rgba(255, 255, 255, .08); color: #fff; transform: translateX(4px); }
+.layout-dashboard .sidebar .nav-link.active { background: rgba(215, 201, 169, .17); color: #fff; font-weight: 500; }
+.layout-dashboard .sidebar .nav-link.active::before {
+    content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: var(--sand);
+}
+
+/* ===== Konten ===== */
+.layout-dashboard .dashboard-content { padding: 1.5rem 1.15rem 3rem; }
+@media (min-width: 992px) { .layout-dashboard .dashboard-content { padding: 2.25rem 2.5rem 3rem; } }
+.layout-dashboard .dashboard-content > h1.h3 { position: relative; padding-bottom: .85rem; margin-bottom: 1.6rem !important; font-size: 1.65rem; }
+.layout-dashboard .dashboard-content > h1.h3::after { content: ''; position: absolute; left: 0; bottom: 0; width: 52px; height: 3px; border-radius: 3px; background: var(--sand); }
+.layout-dashboard .dashboard-content > button.d-lg-none { border-radius: 50rem; padding: .45rem 1.1rem; }
+
+/* Kartu */
+.layout-dashboard .card {
+    background: rgba(255, 255, 255, .88); border: 1px solid rgba(255, 255, 255, .6); border-radius: 1rem;
+    box-shadow: 0 6px 22px rgba(37, 63, 53, .1);
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s;
+}
+.layout-dashboard .card:hover { border-color: rgba(82, 107, 86, .3); }
+.layout-dashboard .card.h-100:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(37, 63, 53, .13); }
+.layout-dashboard .card:has(.table-responsive) { overflow: hidden; }
+/* Kartu angka ringkasan */
+.layout-dashboard .card:has(> .h3) { border-left: 4px solid var(--sand); }
+.layout-dashboard .card > .small:first-child { text-transform: uppercase; letter-spacing: .07em; font-size: .7rem; color: #6a7a6f; font-weight: 500; }
+.layout-dashboard .card > .h3, .layout-dashboard .card > .h3 + .small { display: block; }
+.layout-dashboard .card > .h3 { font-family: 'Playfair Display', serif; color: var(--forest); font-size: 1.9rem; margin-top: .15rem; }
+.layout-dashboard .welcome { border: 0; }
+
+/* Tabel */
+.layout-dashboard .table { --bs-table-bg: transparent; font-size: .9rem; }
+.layout-dashboard .table thead th {
+    background: rgba(246, 244, 236, .9); color: #5c6b61; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .07em;
+    border-bottom: 1px solid rgba(37, 63, 53, .1); padding: .85rem .8rem; white-space: nowrap;
+}
+.layout-dashboard .table td { padding: .8rem; vertical-align: middle; border-color: rgba(37, 63, 53, .07); }
+.layout-dashboard .table tbody tr { transition: background-color .25s; }
+.layout-dashboard .table tbody tr:hover { background: rgba(215, 201, 169, .2); }
+
+/* Elemen lain ikut tema kaca */
+.layout-dashboard .alert-light, .layout-dashboard .list-group-item, .layout-dashboard .accordion-item, .layout-dashboard .dropdown-menu { background: rgba(255, 255, 255, .88); }
+.layout-dashboard .card.welcome { background: linear-gradient(135deg, rgba(37, 63, 53, .92), rgba(82, 107, 86, .9)); }
+.layout-dashboard .card.welcome h2, .layout-dashboard .card.welcome p { color: #fff; }
+.layout-dashboard .nav-pills .nav-link:not(.active), .layout-dashboard .btn-outline-secondary { background: rgba(255, 255, 255, .8); }
+.layout-dashboard h4, .layout-dashboard h5 { text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
+
+/* Form */
+.layout-dashboard .form-control, .layout-dashboard .form-select { border-radius: .7rem; border-color: rgba(37, 63, 53, .18); }
+.layout-dashboard .form-control:focus, .layout-dashboard .form-select:focus { border-color: var(--sage); box-shadow: 0 0 0 .2rem rgba(82, 107, 86, .2); }
+.layout-dashboard .form-label { font-size: .85rem; font-weight: 500; color: #4a5a50; }
+
+/* Tombol, badge, alert */
+.layout-dashboard .btn { transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-color .25s, color .25s, border-color .25s; }
+.layout-dashboard .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 63, 53, .18); }
+.layout-dashboard .btn:active { transform: none; box-shadow: none; }
+.layout-dashboard .btn-outline-travana { background: #fff; }
+.layout-dashboard .btn-outline-travana:hover { background: var(--forest); }
+.layout-dashboard .badge { font-weight: 500; padding: .45em .85em; border-radius: 50rem; letter-spacing: .02em; }
+.layout-dashboard .alert { border: 0; border-radius: .85rem; }
+.layout-dashboard hr { opacity: .12; }
+
+/* Halaman muncul halus: tiap blok naik berurutan */
+.layout-dashboard .dashboard-content > * { animation: dashRise .75s var(--ease) backwards; }
+.layout-dashboard .dashboard-content > :nth-child(2) { animation-delay: .06s; }
+.layout-dashboard .dashboard-content > :nth-child(3) { animation-delay: .12s; }
+.layout-dashboard .dashboard-content > :nth-child(4) { animation-delay: .18s; }
+.layout-dashboard .dashboard-content > :nth-child(5) { animation-delay: .24s; }
+.layout-dashboard .dashboard-content > :nth-child(n+6) { animation-delay: .3s; }
+@keyframes dashRise { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
+
+@media (max-width: 575.98px) {
+    .dash-banner { padding: 1.8rem 1.15rem; border-radius: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .layout-dashboard *, .layout-dashboard *::before, .layout-dashboard *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
